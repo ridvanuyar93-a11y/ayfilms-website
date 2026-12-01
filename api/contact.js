@@ -83,7 +83,10 @@ module.exports = async function handler(req, res) {
     });
 
     const subjectName = String(name).replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) || "AYFILMS";
-    const subject = `HOCHZEITSANFRAGE ${subjectName} 🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨` + (attr.utm_source || attr.fbclid ? ` | ${attr.utm_content || attr.utm_campaign || "Meta"}` : "");
+    // Datum (YYYY-MM-DD) -> TT.MM.JJJJ für den Betreff
+    const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || "").trim());
+    const subjectDate = dateMatch ? `${dateMatch[3]}.${dateMatch[2]}.${dateMatch[1]}` : "";
+    const subject = ["Hochzeitsanfrage", subjectDate, subjectName].filter(Boolean).join(" – ");
 
     const textBody = [
       "Neue Hochzeitsanfrage über ayfilms.de",
@@ -111,7 +114,7 @@ module.exports = async function handler(req, res) {
 
     const htmlBody = `
       <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222;">
-        <h2 style="margin:0 0 16px;">🚨 Neue Hochzeitsanfrage über ayfilms.de</h2>
+        <h2 style="margin:0 0 16px;">Neue Hochzeitsanfrage über ayfilms.de</h2>
         <table cellpadding="6" cellspacing="0" style="border-collapse:collapse;">
           <tr><td style="color:#888;">Namen</td><td><strong>${escapeHtml(name)}</strong></td></tr>
           <tr><td style="color:#888;">E-Mail</td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
