@@ -51,7 +51,7 @@ funktioniert trotzdem ganz normal.
 Erledigt: Impressum & Datenschutz sind mit den echten Angaben befüllt, der
 Logo-Schriftzug ist auf Textbasis (Cormorant Garamond) umgesetzt, die Galerie
 croppt keine Fotos mehr (Hochkant bleibt hochkant, Querformat bleibt quer),
-alle Anfragen/Kontakt-Links zeigen auf ayfilms@outlook.de, und die Film-Sektion
+alle Anfragen/Kontakt-Links zeigen auf info@ayfilms.de, und die Film-Sektion
 spielt jetzt das echte Hochzeitsfilm-Video von YouTube (https://youtu.be/wph0LGFXtzM)
 per Klick auf den Play-Button ab, mit einer schlichten "Film"-Überschrift darüber.
 

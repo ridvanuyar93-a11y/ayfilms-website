@@ -1,11 +1,11 @@
 const nodemailer = require("nodemailer");
 
-// Empfänger: optional CONTACT_TO, sonst das Gmail-Konto, das auch versendet (GMAIL_USER)
-// Zusätzlich geht jede Anfrage auch an info@ayfilms.de (überschreibbar über CONTACT_TO_2)
+// Hauptempfänger: info@ayfilms.de (fest, damit alte Umgebungsvariablen nichts überschreiben)
+// Kopie geht zusätzlich an das gesendende Gmail-Konto (GMAIL_USER)
 function getTarget() {
-  const primary = process.env.CONTACT_TO || process.env.GMAIL_USER;
-  const second = process.env.CONTACT_TO_2 || "info@ayfilms.de";
-  return [primary, second].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i);
+  const primary = "info@ayfilms.de";
+  const copy = process.env.GMAIL_USER;
+  return [primary, copy].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i);
 }
 
 function escapeHtml(str) {

@@ -304,7 +304,7 @@
           showThanks(data.name);
         })
         .catch(function () {
-          statusEl.textContent = "Da ist etwas schiefgelaufen. Schreibt uns gern direkt an ayfilms@outlook.de.";
+          statusEl.textContent = "Da ist etwas schiefgelaufen. Schreibt uns gern direkt an info@ayfilms.de.";
           statusEl.className = "form-status err";
           submitBtn.textContent = "Anfrage senden";
           submitBtn.disabled = false;
