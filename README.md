@@ -55,6 +55,20 @@ alle Anfragen/Kontakt-Links zeigen auf info@ayfilms.de, und die Film-Sektion
 spielt jetzt das echte Hochzeitsfilm-Video von YouTube (https://youtu.be/wph0LGFXtzM)
 per Klick auf den Play-Button ab, mit einer schlichten "Film"-Überschrift darüber.
 
+## 5. Buchungsformular (buchung.html)
+
+Ablauf beim Absenden: Termin in den Google Kalender (über das Skript
+`google/buchung-kalender.gs`), E-Mail an info@ayfilms.de, Bestätigung an das Paar.
+Zapier übernimmt den neuen Termin danach wie bisher nach Notion. Die Feldnamen in
+`lib/booking.js` deshalb nicht umbenennen.
+
+Zusätzlich zu den Gmail-Variablen braucht Vercel:
+- `BOOKING_CALENDAR_URL` = Web-App-Adresse des Google-Skripts (endet auf `/exec`)
+- `BOOKING_CALENDAR_SECRET` = dasselbe Kennwort wie die Skripteigenschaft `SECRET`
+
+Testversionen (Vercel Preview) tragen keinen Termin ein und schreiben [TEST] in den
+Betreff, verschicken aber echte E-Mails. Tests: `npm install && npm test`
+
 ## Projektstruktur
 
 ```

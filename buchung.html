@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eure Buchung — ayfilms</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/buchung.css">
+</head>
+<body class="booking">
+<header class="booking-head"><a href="index.html">AYFILMS</a></header>
+
+<main class="booking-main">
+  <div id="bookingView">
+    <div class="booking-intro">
+      <h1>Eure Buchung</h1>
+      <p>Schön, dass ihr euch für uns entschieden habt. Tragt hier eure Daten ein, wir melden uns danach bei euch.</p>
+    </div>
+
+    <form id="bookingForm" novalidate>
+      <input type="text" name="company" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <section>
+        <h2>Euer Paar</h2>
+          <div class="field-row cols-2">
+            <div class="field">
+              <label for="b-braut">Vor- und Nachname Braut</label>
+              <input type="text" id="b-braut" name="braut" required aria-describedby="e-braut" maxlength="100">
+              <p class="field-error" id="e-braut"></p>
+            </div>
+            <div class="field">
+              <label for="b-braeutigam">Vor- und Nachname Bräutigam</label>
+              <input type="text" id="b-braeutigam" name="braeutigam" required aria-describedby="e-braeutigam" maxlength="100">
+              <p class="field-error" id="e-braeutigam"></p>
+            </div>
+          </div>
+          <div class="field-row cols-2">
+            <div class="field">
+              <label for="b-email">E-Mail</label>
+              <input type="email" id="b-email" name="email" required aria-describedby="e-email" autocomplete="email" maxlength="150">
+              <p class="field-error" id="e-email"></p>
+            </div>
+            <div class="field">
+              <label for="b-email2">Zweite E-Mail <span class="opt">(optional)</span></label>
+              <input type="email" id="b-email2" name="email2" aria-describedby="e-email2" maxlength="150">
+              <p class="field-error" id="e-email2"></p>
+            </div>
+          </div>
+          <div class="field-row cols-2">
+            <div class="field">
+              <label for="b-telefon">Telefonnummer</label>
+              <input type="tel" id="b-telefon" name="telefon" required aria-describedby="e-telefon" autocomplete="tel" maxlength="60">
+              <p class="field-error" id="e-telefon"></p>
+            </div>
+            <div class="field">
+              <label for="b-instagram">Instagram <span class="opt">(optional)</span></label>
+              <input type="text" id="b-instagram" name="instagram" aria-describedby="e-instagram" placeholder="@euer_name" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100">
+              <p class="field-error" id="e-instagram"></p>
+            </div>
+          </div>
+          <div class="field-row cols-2">
+            <div class="field">
+              <label for="b-strasse">Straße und Hausnummer</label>
+              <input type="text" id="b-strasse" name="strasse" required aria-describedby="e-strasse" autocomplete="street-address" maxlength="150">
+              <p class="field-error" id="e-strasse"></p>
+            </div>
+            <div class="field">
+              <label for="b-ort">Postleitzahl und Stadt</label>
+              <input type="text" id="b-ort" name="ort" required aria-describedby="e-ort" maxlength="120">
+              <p class="field-error" id="e-ort"></p>
+            </div>
+          </div>
+      </section>
+
+      <section>
+        <h2>Euer Tag</h2>
+          <fieldset class="field choice" aria-describedby="e-anlass">
+            <legend>Anlass</legend>
+            <div class="choice-grid">
+              <label><input type="radio" name="anlass" value="Hochzeit"><span>Hochzeit</span></label>
+              <label><input type="radio" name="anlass" value="Henna"><span>Henna</span></label>
+              <label><input type="radio" name="anlass" value="Standesamt"><span>Standesamt</span></label>
+              <label><input type="radio" name="anlass" value="Verlobung"><span>Verlobung</span></label>
+            </div>
+            <p class="field-error" id="e-anlass"></p>
+          </fieldset>
+          <div class="field-row cols-2">
+            <div class="field">
+              <label for="b-datum">Datum</label>
+              <input type="date" id="b-datum" name="datum" required aria-describedby="e-datum">
+              <p class="field-error" id="e-datum"></p>
+            </div>
+            <div class="field">
+              <label for="b-location">Location der Veranstaltung <span class="opt">(optional)</span></label>
+              <input type="text" id="b-location" name="location" aria-describedby="e-location" maxlength="200">
+              <p class="field-error" id="e-location"></p>
+            </div>
+          </div>
+      </section>
+
+      <section>
+        <h2>Euer Paket</h2>
+          <fieldset class="field choice" aria-describedby="e-paket">
+            <legend>Paket</legend>
+            <div class="choice-grid">
+              <label><input type="radio" name="paket" value="Paket Premium"><span>Premium</span></label>
+              <label><input type="radio" name="paket" value="Paket Signature"><span>Signature</span></label>
+              <label><input type="radio" name="paket" value="Paket Essential"><span>Essential</span></label>
+              <label><input type="radio" name="paket" value="Paket Standesamt"><span>Standesamt</span></label>
+              <label><input type="radio" name="paket" value="Paket Henna/Verlobung"><span>Henna / Verlobung</span></label>
+              <label><input type="radio" name="paket" value="Sonstiges individuell"><span>Sonstiges individuell</span></label>
+            </div>
+            <p class="field-error" id="e-paket"></p>
+          </fieldset>
+          <fieldset class="field choice" aria-describedby="e-extras">
+            <legend>Zusätzlich gebucht <span class="opt">(optional)</span></legend>
+            <div class="choice-grid">
+              <label><input type="checkbox" name="extras" value="Weddingfilm"><span>Weddingfilm</span></label>
+              <label><input type="checkbox" name="extras" value="Teaser"><span>Teaser</span></label>
+              <label><input type="checkbox" name="extras" value="Interviewfilm"><span>Interviewfilm</span></label>
+              <label><input type="checkbox" name="extras" value="Fotoalbum"><span>Fotoalbum</span></label>
+            </div>
+            <p class="field-error" id="e-extras"></p>
+          </fieldset>
+            <div class="field">
+              <label for="b-summe">Vereinbarte Endsumme in Euro</label>
+              <input type="text" id="b-summe" name="summe" required aria-describedby="e-summe" inputmode="decimal" placeholder="z. B. 3200" maxlength="20">
+              <p class="field-error" id="e-summe"></p>
+            </div>
+            <div class="field">
+              <label for="b-sonstiges">Sonstiges <span class="opt">(optional)</span></label>
+              <textarea id="b-sonstiges" name="sonstiges" placeholder="Was haben wir noch besprochen?" maxlength="1200"></textarea>
+            </div>
+      </section>
+
+      <section>
+        <div class="consent">
+          <input type="checkbox" id="b-datenschutz" name="datenschutz" required aria-describedby="e-datenschutz">
+          <label for="b-datenschutz">Wir haben die <a href="datenschutz.html#buchung" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</label>
+        </div>
+        <p class="field-error" id="e-datenschutz"></p>
+        <button type="submit" class="btn btn-gold form-submit" id="bookingSubmit">Buchung absenden</button>
+        <p class="booking-status" id="bookingStatus" role="alert"></p>
+      </section>
+    </form>
+  </div>
+
+  <div id="bookingThanks" class="booking-thanks" hidden>
+    <h1 tabindex="-1">Danke für eure Buchung</h1>
+    <p id="bookingThanksText"></p>
+    <p>Fragen? Schreibt uns an <a href="mailto:info@ayfilms.de">info@ayfilms.de</a>.</p>
+  </div>
+</main>
+
+<footer class="booking-foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script src="js/buchung.js"></script>
+</body>
+</html>

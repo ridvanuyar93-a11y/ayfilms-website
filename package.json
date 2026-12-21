@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "ayfilms – Foto & Film für Hochzeiten (Landingpage)",
+  "scripts": {
+    "test": "node --test test/booking.test.js"
+  },
   "dependencies": {
     "nodemailer": "^6.9.14"
   }
