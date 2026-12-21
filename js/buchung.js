@@ -18,7 +18,7 @@
   function collect() {
     return {
       id: bookingId,
-      company: value("company"),
+      pruef_leer: value("pruef_leer"),
       braut: value("braut"),
       braeutigam: value("braeutigam"),
       email: value("email"),
@@ -87,7 +87,7 @@
       .then(function (res) {
         return res.json().then(function (answer) {
           setBusy(false);
-          if (res.ok) showThanks(data, answer.confirmationSent !== false);
+          if (res.ok && answer.ok) showThanks(data, answer.confirmationSent === true);
           else if (answer.errors) showErrors(answer.errors);
           else statusEl.textContent = FALLBACK;
         });

@@ -94,8 +94,12 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "Ungültige Anfrage." });
   }
 
-  // Honeypot — silently accept but do nothing
-  if (body.company) return res.status(200).json({ ok: true });
+  // Unsichtbares Feld gegen Spam. Nie Erfolg melden: Füllt der Browser es automatisch aus,
+  // muss das Paar merken, dass die Buchung nicht angekommen ist.
+  if (body.pruef_leer) {
+    console.error("Booking: abgelehnt, unsichtbares Prüffeld war ausgefüllt");
+    return res.status(400).json({ error: "Die Buchung konnte nicht übermittelt werden." });
+  }
 
   const { booking, errors } = validate(body);
   if (errors) return res.status(400).json({ errors });

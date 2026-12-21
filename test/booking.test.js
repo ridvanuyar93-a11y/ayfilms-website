@@ -9,7 +9,7 @@ const zap = require("./zapier-lesen");
 
 // Erfundene Daten
 const input = (more = {}) => ({
-  id: "test-0123456789", company: "",
+  id: "test-0123456789", pruef_leer: "",
   braut: "Test Braut", braeutigam: "Test Bräutigam",
   email: "braut@example.com", email2: "braeutigam@example.com",
   telefon: "+49 170 0000000", instagram: "@test_paar",
@@ -127,9 +127,10 @@ test("Mailfehler", async () => {
   assert.equal(all.status, 500);
 });
 
-test("Spam und falsche Angaben lösen nichts aus", async () => {
-  const spam = await submit(input({ company: "Bot" }));
-  assert.equal(spam.status, 200);
+test("Spam und falsche Angaben lösen nichts aus und melden keinen Erfolg", async () => {
+  const spam = await submit(input({ pruef_leer: "Bot" }));
+  assert.equal(spam.status, 400);
+  assert.notEqual(spam.json.ok, true);
   const wrong = await submit(input({ email: "x" }));
   assert.equal(wrong.status, 400);
   assert.ok(wrong.json.errors.email);
