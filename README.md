@@ -63,8 +63,8 @@ Zapier übernimmt den neuen Termin danach wie bisher nach Notion. Die Feldnamen 
 `lib/booking.js` deshalb nicht umbenennen.
 
 Zusätzlich zu den Gmail-Variablen braucht Vercel:
-- `BOOKING_CALENDAR_URL` = Web-App-Adresse des Google-Skripts (endet auf `/exec`)
-- `BOOKING_CALENDAR_SECRET` = dasselbe Kennwort wie die Skripteigenschaft `SECRET`
+- `BOOKING_CALENDAR_URL` = Web-App-Adresse des Google-Skripts "AYFILMS Buchung zu Kalender" (endet auf `/exec`)
+- `BOOKING_CALENDAR_SECRET` = Wert der Skripteigenschaft `SECRET` (legt die Funktion `einrichten` im Skript an)
 
 Testversionen (Vercel Preview) tragen keinen Termin ein und schreiben [TEST] in den
 Betreff, verschicken aber echte E-Mails. Tests: `npm install && npm test`

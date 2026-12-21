@@ -46,7 +46,15 @@ function answer(result) {
   return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Einmal von Hand starten, um den Zugriff auf den Kalender zu erlauben. Trägt nichts ein. */
-function zugriffErlauben() {
+/**
+ * Einmal von Hand starten: erlaubt den Zugriff auf den Kalender und legt das Kennwort SECRET an,
+ * falls es noch fehlt. Trägt keinen Termin ein.
+ */
+function einrichten() {
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty("SECRET")) {
+    props.setProperty("SECRET", (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ""));
+  }
   Logger.log("Verbunden mit Kalender: " + CalendarApp.getDefaultCalendar().getName());
+  Logger.log("Kennwort angelegt, zu finden unter Projekteinstellungen > Skripteigenschaften.");
 }
