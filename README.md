@@ -66,6 +66,8 @@ Zusätzlich zu den Gmail-Variablen braucht Vercel:
 - `BOOKING_CALENDAR_URL` = Web-App-Adresse des Google-Skripts "AYFILMS Buchung zu Kalender" (endet auf `/exec`)
 - `BOOKING_CALENDAR_SECRET` = Wert der Skripteigenschaft `SECRET` (legt die Funktion `einrichten` im Skript an)
 
+Geänderte Werte gelten bei Vercel erst nach einer neuen Bereitstellung.
+
 Testversionen (Vercel Preview) tragen keinen Termin ein und schreiben [TEST] in den
 Betreff, verschicken aber echte E-Mails. Tests: `npm install && npm test`
 
