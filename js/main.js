@@ -293,6 +293,14 @@
         return;
       }
 
+      var consentEl = formEl.querySelector('input[name="consent"]');
+      if (consentEl && !consentEl.checked) {
+        statusEl.textContent = "Bitte setzt noch das Häkchen zur Datenschutzerklärung.";
+        statusEl.className = "form-status err";
+        consentEl.focus();
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Wird gesendet …";
       statusEl.textContent = "";
