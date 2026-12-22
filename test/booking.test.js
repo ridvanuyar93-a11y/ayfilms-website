@@ -170,7 +170,7 @@ test("Google-Skript: Termin 12 bis 15 Uhr, nie doppelt, nur mit Kennwort", () =>
   assert.equal(s.post(data).ok, true);
   assert.equal(s.post(data).duplicate, true);
   assert.equal(s.events.length, 1);
-  assert.equal(s.events[0].title, "Hochzeit: Test Braut & Test Bräutigam");
+  assert.equal(s.events[0].title, "Test Braut - Hochzeit");
   assert.equal(s.events[0].end - s.events[0].start, 3 * 3600 * 1000);
   assert.equal(s.post({ ...data, id: "test-anderes-paar" }).ok, true);
   assert.equal(s.events.length, 2);
