@@ -67,7 +67,7 @@ test("Eingaben können keine zusätzlichen Felder oder HTML einschleusen", () =>
 async function submit(body, { env = "production", calendar = { ok: true }, mailFails = () => false } = {}) {
   const mails = [], calls = [];
   const old = { fetch: globalThis.fetch, transport: nodemailer.createTransport, error: console.error };
-  const vars = { VERCEL_ENV: env, BOOKING_CALENDAR_URL: "https://example.com/exec", BOOKING_CALENDAR_SECRET: "test", GMAIL_USER: "absender@example.com", GMAIL_APP_PASSWORD: "test" };
+  const vars = { VERCEL_ENV: env, BOOKING_CALENDAR_URL: "https://example.com/exec", BOOKING_CALENDAR_SECRET: "test", GMAIL_USER: "kopie@example.com", BOOKING_MAIL_PASSWORD: "test" };
   const oldEnv = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
   Object.assign(process.env, vars);
   console.error = () => {};
@@ -76,7 +76,7 @@ async function submit(body, { env = "production", calendar = { ok: true }, mailF
     if (calendar === "timeout") throw new Error("timeout");
     return new Response(typeof calendar === "string" ? calendar : JSON.stringify(calendar));
   };
-  nodemailer.createTransport = () => ({ sendMail: async (m) => { if (mailFails(m)) throw new Error("Mail"); mails.push(m); } });
+  nodemailer.createTransport = (o) => ({ sendMail: async (m) => { if (mailFails(m)) throw new Error("Mail"); mails.push({ ...m, account: o.auth.user }); } });
   const out = { mails, calls };
   const res = { setHeader() {}, status(c) { out.status = c; return this; }, json(j) { out.json = j; return this; } };
   try {
@@ -96,7 +96,8 @@ test("Buchung: Termin, E-Mail an info@ und Gmail, Bestätigung an beide Adressen
   assert.deepEqual(r.json, { ok: true, confirmationSent: true });
   assert.equal(r.calls[0].test, false);
   assert.equal(r.mails.length, 2);
-  assert.deepEqual(r.mails[0].to, ["info@ayfilms.de", "absender@example.com"]);
+  assert.deepEqual(r.mails[0].to, ["info@ayfilms.de", "kopie@example.com"]);
+  assert.ok(r.mails.every((m) => m.from === '"ayfilms" <info@ayfilms.de>' && m.account === "info@ayfilms.de"));
   assert.match(r.mails[0].subject, /^Neue Buchung – 14\.06\.2098/);
   assert.deepEqual(r.mails[1].to, ["braut@example.com", "braeutigam@example.com"]);
   assert.equal(r.mails[1].replyTo, "info@ayfilms.de");

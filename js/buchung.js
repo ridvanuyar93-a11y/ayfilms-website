@@ -63,7 +63,7 @@
     document.getElementById("bookingThanksText").textContent =
       "Eure Buchung für den " + date + " ist bei uns angekommen. " +
       (confirmationSent
-        ? "Ihr bekommt gleich eine E-Mail mit allen Angaben an " + addresses + "."
+        ? "Ihr bekommt gleich eine E-Mail mit allen Angaben an " + addresses + ". Keine E-Mail bekommen? Schaut bitte auch im Spam-Ordner nach."
         : "Die E-Mail mit euren Angaben konnten wir leider nicht verschicken. Wir melden uns bei euch.");
     document.getElementById("bookingView").hidden = true;
     var thanks = document.getElementById("bookingThanks");

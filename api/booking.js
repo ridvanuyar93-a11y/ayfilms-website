@@ -2,7 +2,8 @@ const nodemailer = require("nodemailer");
 const { validate, rows, calendarEvent, germanDate } = require("../lib/booking");
 
 const OFFICE = "info@ayfilms.de";
-const CALENDAR_TIMEOUT_MS = 25000;
+const SMTP_HOST = "mx9831.netcup.net"; // Postfach info@ayfilms.de bei netcup
+const CALENDAR_TIMEOUT_MS = 20000;
 
 function escapeHtml(str) {
   return String(str || "")
@@ -111,10 +112,15 @@ module.exports = async function handler(req, res) {
   const calendar = await addToCalendar(booking, test);
 
   const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD }
+    host: SMTP_HOST,
+    port: 465,
+    secure: true,
+    auth: { user: OFFICE, pass: process.env.BOOKING_MAIL_PASSWORD },
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 12000
   });
-  const from = `"ayfilms" <${process.env.GMAIL_USER}>`;
+  const from = `"ayfilms" <${OFFICE}>`;
 
   let officeSent = true;
   try {
