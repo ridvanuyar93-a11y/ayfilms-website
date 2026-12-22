@@ -12,7 +12,7 @@ const input = (more = {}) => ({
   id: "test-0123456789", pruef_leer: "",
   braut: "Test Braut", braeutigam: "Test Bräutigam",
   email: "braut@example.com", email2: "braeutigam@example.com",
-  telefon: "+49 170 0000000", instagram: "@test_paar",
+  telefon: "+49 170 0000000", instagramBraut: "@test_braut", instagramBraeutigam: "@test_braeutigam",
   strasse: "Teststraße 1", ort: "00000 Teststadt",
   anlass: "Hochzeit", datum: "2098-06-14", location: "Testsaal, Teststadt",
   paket: "Paket Premium", extras: ["Weddingfilm", "Fotoalbum"],
@@ -35,7 +35,7 @@ test("Falsche Angaben werden am richtigen Feld gemeldet", () => {
   assert.deepEqual(errorsOf({ datum: "2020-01-01" }), ["datum"]);
   assert.deepEqual(errorsOf({ anlass: "Party" }), ["anlass"]);
   assert.deepEqual(errorsOf({ datenschutz: "true" }), ["datenschutz"]);
-  assert.deepEqual(errorsOf({ email2: "", instagram: "", location: "", sonstiges: "", extras: [] }), []);
+  assert.deepEqual(errorsOf({ email2: "", instagramBraut: "", instagramBraeutigam: "", location: "", sonstiges: "", extras: [] }), []);
 });
 
 test("Zapier findet alle Angaben im Kalendereintrag", () => {
@@ -46,6 +46,8 @@ test("Zapier findet alle Angaben im Kalendereintrag", () => {
   assert.equal(zap.field(desc, "Vor- und Nachname Bräutigam"), "Test Bräutigam");
   assert.equal(zap.field(desc, "E- Mail", "E-Mail"), "braut@example.com");
   assert.equal(zap.field(desc, "Telefonnummer"), "+49 170 0000000");
+  assert.equal(zap.field(desc, "Instagram Braut"), "@test_braut");
+  assert.equal(zap.field(desc, "Instagram Bräutigam"), "@test_braeutigam");
   assert.equal(zap.field(desc, "Paket"), "Paket Premium");
   assert.equal(zap.field(desc, "Location der Veranstaltung"), "Testsaal, Teststadt");
   assert.equal(zap.field(desc, "Sonstiges"), "Erste Zeile / Zweite Zeile");
