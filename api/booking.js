@@ -55,11 +55,11 @@ function shell(inner) {
   return `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a1813;background:#faf8f4;padding:24px;"><div style="max-width:620px;margin:0 auto;background:#fff;border:1px solid #ddd8cd;"><div style="padding:22px;text-align:center;border-bottom:1px solid #ddd8cd;font-family:Georgia,serif;font-size:18px;letter-spacing:6px;">AYFILMS</div><div style="padding:28px 26px;">${inner}</div></div></div>`;
 }
 
-function officeMail(b, calendar, prefix) {
+function officeMail(b, calendar, prefix, copyTo) {
   const list = rows(b, germanDate);
   const alarm = calendar === "failed" || calendar === "unknown";
   return {
-    to: [OFFICE, process.env.GMAIL_USER].filter(Boolean),
+    to: [OFFICE, copyTo].filter(Boolean),
     replyTo: [b.email, b.email2].filter(Boolean),
     subject: `${prefix}${alarm ? "Kalender prüfen: " : ""}Neue Buchung – ${germanDate(b.datum)} – ${b.braut} & ${b.braeutigam}`,
     text: [CALENDAR_NOTE[calendar], "", ...list.map(([k, v]) => `${k}: ${v}`)].join("\n"),
@@ -115,20 +115,23 @@ module.exports = async function handler(req, res) {
 
   const calendar = await addToCalendar(booking, test);
 
+  // Leerzeichen und Umbrüche vom Kopieren entfernen (Google zeigt App-Passwörter in Vierergruppen)
+  const sender = String(process.env.GMAIL_USER || "").trim();
+  const password = String(process.env.GMAIL_APP_PASSWORD || "").replace(/\s/g, "");
   const transporter = nodemailer.createTransport({
     // Über Gmail, weil Outlook Mails von den netcup-Servern ablehnt (Sperrliste S3150, 22.12.2026)
     service: "gmail",
-    auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
+    auth: { user: sender, pass: password },
     connectionTimeout: 8000,
     greetingTimeout: 8000,
     socketTimeout: 12000
   });
-  const from = `"ayfilms" <${process.env.GMAIL_USER}>`;
+  const from = `"ayfilms" <${sender}>`;
 
   let officeSent = true;
   let mailError = "";
   try {
-    logMail(`E-Mail ans Büro (Kalender: ${calendar})`, await transporter.sendMail({ from, ...officeMail(booking, calendar, prefix) }));
+    logMail(`E-Mail ans Büro (Kalender: ${calendar})`, await transporter.sendMail({ from, ...officeMail(booking, calendar, prefix, sender) }));
   } catch (err) {
     officeSent = false;
     mailError = err.code || "unbekannt";
@@ -140,7 +143,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({
       error: "Die Buchung konnte nicht übermittelt werden.",
       // Nur in der Testversion, damit die Ursache auf der Seite steht
-      ...(test && { detail: `Kalender: ${calendar}, E-Mail: ${mailError}` })
+      ...(test && { detail: `Kalender: ${calendar}, E-Mail: ${mailError}, Absender: ${sender || "fehlt"}, Passwortlänge: ${password.length}` })
     });
   }
 
