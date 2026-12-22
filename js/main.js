@@ -248,9 +248,15 @@
     formEl.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      // Honeypot check
-      var hp = formEl.querySelector('input[name="company"]');
-      if (hp && hp.value) return;
+      // Unsichtbares Feld gegen Spam. Nie still abbrechen: Füllt der Browser es automatisch aus,
+      // sehen echte Paare einen Hinweis und kommen beim zweiten Tippen durch.
+      var hp = formEl.querySelector('input[name="pruef_leer"]');
+      if (hp && hp.value) {
+        hp.value = "";
+        statusEl.textContent = "Eure Anfrage wurde noch nicht gesendet. Bitte tippt noch einmal auf „Anfrage senden“.";
+        statusEl.className = "form-status err";
+        return;
+      }
 
       var data = {
         name: formEl.querySelector('input[name="name"]').value.trim(),
