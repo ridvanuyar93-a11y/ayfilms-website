@@ -66,24 +66,24 @@ test("Eingaben können keine zusätzlichen Felder oder HTML einschleusen", () =>
 // --- Ablauf beim Absenden ---
 async function submit(body, { env = "production", calendar = { ok: true }, mailFails = () => false } = {}) {
   const mails = [], calls = [];
-  const old = { fetch: globalThis.fetch, transport: nodemailer.createTransport, error: console.error };
+  const old = { fetch: globalThis.fetch, transport: nodemailer.createTransport, error: console.error, log: console.log };
   const vars = { VERCEL_ENV: env, BOOKING_CALENDAR_URL: "https://example.com/exec", BOOKING_CALENDAR_SECRET: "test", GMAIL_USER: "kopie@example.com", BOOKING_MAIL_PASSWORD: "test" };
   const oldEnv = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
   Object.assign(process.env, vars);
-  console.error = () => {};
+  console.error = console.log = () => {};
   globalThis.fetch = async (url, o) => {
     calls.push(JSON.parse(o.body));
     if (calendar === "timeout") throw new Error("timeout");
     return new Response(typeof calendar === "string" ? calendar : JSON.stringify(calendar));
   };
-  nodemailer.createTransport = (o) => ({ sendMail: async (m) => { if (mailFails(m)) throw new Error("Mail"); mails.push({ ...m, account: o.auth.user }); } });
+  nodemailer.createTransport = (o) => ({ sendMail: async (m) => { if (mailFails(m)) throw new Error("Mail"); mails.push({ ...m, account: o.auth.user }); return { response: "250 ok", accepted: [m.to].flat(), rejected: [], messageId: "<test>" }; } });
   const out = { mails, calls };
   const res = { setHeader() {}, status(c) { out.status = c; return this; }, json(j) { out.json = j; return this; } };
   try {
     delete require.cache[require.resolve("../api/booking")];
     await require("../api/booking")({ method: "POST", body }, res);
   } finally {
-    globalThis.fetch = old.fetch; nodemailer.createTransport = old.transport; console.error = old.error;
+    globalThis.fetch = old.fetch; nodemailer.createTransport = old.transport; console.error = old.error; console.log = old.log;
     for (const [k, v] of Object.entries(oldEnv)) v === undefined ? delete process.env[k] : (process.env[k] = v);
   }
   return out;

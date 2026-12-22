@@ -82,6 +82,11 @@ function coupleMail(b, prefix) {
   };
 }
 
+// Antwort des Mailservers ohne Adressen, damit sich eine Mail beim Anbieter nachverfolgen lässt
+function logMail(label, info) {
+  console.log(`Booking: ${label}: ${info.response}; angenommen ${info.accepted.length}, abgelehnt ${info.rejected.length}; ${info.messageId}`);
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -125,7 +130,7 @@ module.exports = async function handler(req, res) {
   let officeSent = true;
   let mailError = "";
   try {
-    await transporter.sendMail({ from, ...officeMail(booking, calendar, prefix) });
+    logMail(`E-Mail ans Büro (Kalender: ${calendar})`, await transporter.sendMail({ from, ...officeMail(booking, calendar, prefix) }));
   } catch (err) {
     officeSent = false;
     mailError = err.code || "unbekannt";
@@ -143,7 +148,7 @@ module.exports = async function handler(req, res) {
 
   let confirmationSent = true;
   try {
-    await transporter.sendMail({ from, ...coupleMail(booking, prefix) });
+    logMail("Bestätigung ans Paar", await transporter.sendMail({ from, ...coupleMail(booking, prefix) }));
   } catch (err) {
     confirmationSent = false;
     console.error("Booking: Bestätigung an das Paar fehlgeschlagen:", err.message);
