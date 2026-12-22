@@ -59,7 +59,7 @@ function officeMail(b, calendar, prefix) {
   const list = rows(b, germanDate);
   const alarm = calendar === "failed" || calendar === "unknown";
   return {
-    to: OFFICE,
+    to: [OFFICE, process.env.GMAIL_USER].filter(Boolean),
     replyTo: [b.email, b.email2].filter(Boolean),
     subject: `${prefix}${alarm ? "Kalender prüfen: " : ""}Neue Buchung – ${germanDate(b.datum)} – ${b.braut} & ${b.braeutigam}`,
     text: [CALENDAR_NOTE[calendar], "", ...list.map(([k, v]) => `${k}: ${v}`)].join("\n"),

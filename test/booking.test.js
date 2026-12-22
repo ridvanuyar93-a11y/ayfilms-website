@@ -88,15 +88,15 @@ async function submit(body, { env = "production", calendar = { ok: true }, mailF
   }
   return out;
 }
-const toOffice = (m) => m.to === "info@ayfilms.de";
+const toOffice = (m) => m.to.includes("info@ayfilms.de");
 
-test("Buchung: Termin, E-Mail an info@ und Bestätigung an beide Adressen", async () => {
+test("Buchung: Termin, E-Mail an info@ und Gmail, Bestätigung an beide Adressen", async () => {
   const r = await submit(input());
   assert.equal(r.status, 200);
   assert.deepEqual(r.json, { ok: true, confirmationSent: true });
   assert.equal(r.calls[0].test, false);
   assert.equal(r.mails.length, 2);
-  assert.ok(toOffice(r.mails[0]));
+  assert.deepEqual(r.mails[0].to, ["info@ayfilms.de", "absender@example.com"]);
   assert.match(r.mails[0].subject, /^Neue Buchung – 14\.06\.2098/);
   assert.deepEqual(r.mails[1].to, ["braut@example.com", "braeutigam@example.com"]);
   assert.equal(r.mails[1].replyTo, "info@ayfilms.de");
