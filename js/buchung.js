@@ -89,7 +89,7 @@
           setBusy(false);
           if (res.ok && answer.ok) showThanks(data, answer.confirmationSent === true);
           else if (answer.errors) showErrors(answer.errors);
-          else statusEl.textContent = FALLBACK;
+          else statusEl.textContent = FALLBACK + (answer.detail ? " (Test: " + answer.detail + ")" : "");
         });
       })
       .catch(function () {

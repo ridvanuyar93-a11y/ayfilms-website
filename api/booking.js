@@ -123,16 +123,22 @@ module.exports = async function handler(req, res) {
   const from = `"ayfilms" <${OFFICE}>`;
 
   let officeSent = true;
+  let mailError = "";
   try {
     await transporter.sendMail({ from, ...officeMail(booking, calendar, prefix) });
   } catch (err) {
     officeSent = false;
+    mailError = err.code || "unbekannt";
     console.error("Booking: E-Mail an info@ fehlgeschlagen:", err.message);
   }
 
   // Die Buchung gilt nur als angekommen, wenn sie im Postfach oder sicher im Kalender steht
   if (!officeSent && calendar !== "created") {
-    return res.status(500).json({ error: "Die Buchung konnte nicht übermittelt werden." });
+    return res.status(500).json({
+      error: "Die Buchung konnte nicht übermittelt werden.",
+      // Nur in der Testversion, damit die Ursache auf der Seite steht
+      ...(test && { detail: `Kalender: ${calendar}, E-Mail: ${mailError}` })
+    });
   }
 
   let confirmationSent = true;
