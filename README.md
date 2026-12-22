@@ -73,6 +73,21 @@ Geänderte Werte gelten bei Vercel erst nach einer neuen Bereitstellung.
 Testversionen (Vercel Preview) tragen keinen Termin ein und schreiben [TEST] in den
 Betreff, verschicken aber echte E-Mails. Tests: `npm install && npm test`
 
+## 6. Fragebogen zum Ablauf (ablauf.html)
+
+Jedes Paar bekommt einen eigenen Link: `ablauf.html#<Kennung>.<Namen und Datum>.<Unterschrift>`. Ohne gültige
+Unterschrift nimmt die Seite nichts an. Sie gibt nie gespeicherte Antworten aus. Die Links baut das Google-Skript
+"AYFILMS Notion-Automationen" (Datei `Nachrichten`), dort landen auch die Antworten und werden ins Projekt in
+Notion geschrieben. Zusätzlich geht eine E-Mail an info@ayfilms.de und an `GMAIL_USER`.
+
+Vercel braucht dafür:
+- `ABLAUF_URL` = Web-App-Adresse des Google-Skripts (endet auf `/exec`)
+- `ABLAUF_SECRET` = Wert der Skripteigenschaft `ABLAUF_SECRET`
+
+Testversionen schreiben nichts in Notion und setzen [TEST] in den Betreff, verschicken aber echte E-Mails ans Büro.
+Ohne `ABLAUF_SECRET` gilt in Testversionen dieser Link mit einem erfundenen Paar:
+`ablauf.html#00000000000000000000000000000000.TWlyYSAmIEthYW58MjAyNy0wNi0xMg.dJ6Y8nWcq1kf2IpTiiVS8b3ickOhNnmKFp4QVXLYI8I`
+
 ## Projektstruktur
 
 ```

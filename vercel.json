@@ -1,7 +1,8 @@
 {
   "regions": ["fra1"],
   "functions": {
-    "api/booking.js": { "maxDuration": 60 }
+    "api/booking.js": { "maxDuration": 60 },
+    "api/ablauf.js": { "maxDuration": 60 }
   },
   "headers": [
     {

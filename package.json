@@ -4,7 +4,7 @@
   "private": true,
   "description": "ayfilms – Foto & Film für Hochzeiten (Landingpage)",
   "scripts": {
-    "test": "node --test test/booking.test.js"
+    "test": "node --test test/booking.test.js test/ablauf.test.js"
   },
   "dependencies": {
     "nodemailer": "^6.9.14"

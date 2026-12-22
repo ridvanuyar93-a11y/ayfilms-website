@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Euer Ablauf — ayfilms</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/buchung.css">
+<link rel="stylesheet" href="css/ablauf.css">
+</head>
+<body class="booking">
+<header class="booking-head"><a href="index.html">AYFILMS</a></header>
+
+<main class="booking-main">
+  <div id="ablaufView" hidden>
+    <div class="booking-intro">
+      <p class="ablauf-paar" id="ablaufPaar"></p>
+      <h1>Euer Tag, Stunde für Stunde</h1>
+      <p>Tragt ein, was schon feststeht. Was ihr noch nicht wisst, lasst ihr frei. Den Rest klären wir im Gespräch.</p>
+    </div>
+
+    <form id="ablaufForm" novalidate>
+      <section>
+        <h2>Vor der Feier</h2>
+          <fieldset class="ablauf-punkt">
+            <legend>Vorbereitung Braut</legend>
+            <div class="ablauf-zeile">
+            <div class="field">
+              <label for="a-brautOrt">Adresse</label>
+              <input type="text" id="a-brautOrt" name="brautOrt" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="a-brautZeit">Beginn</label>
+              <input type="time" id="a-brautZeit" name="brautZeit">
+            </div>
+            </div>
+          </fieldset>
+          <fieldset class="ablauf-punkt">
+            <legend>Vorbereitung Bräutigam</legend>
+            <div class="ablauf-zeile">
+            <div class="field">
+              <label for="a-braeutigamOrt">Adresse</label>
+              <input type="text" id="a-braeutigamOrt" name="braeutigamOrt" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="a-braeutigamZeit">Beginn</label>
+              <input type="time" id="a-braeutigamZeit" name="braeutigamZeit">
+            </div>
+            </div>
+          </fieldset>
+          <fieldset class="ablauf-punkt">
+            <legend>Brautabholung</legend>
+            <div class="ablauf-zeile">
+            <div class="field">
+              <label for="a-abholungOrt">Adresse</label>
+              <input type="text" id="a-abholungOrt" name="abholungOrt" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="a-abholungZeit">Uhrzeit</label>
+              <input type="time" id="a-abholungZeit" name="abholungZeit">
+            </div>
+            </div>
+          </fieldset>
+          <fieldset class="ablauf-punkt">
+            <legend>Paarshooting</legend>
+            <div class="ablauf-zeile">
+            <div class="field">
+              <label for="a-shootingOrt">Ort</label>
+              <input type="text" id="a-shootingOrt" name="shootingOrt" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="a-shootingZeit">Uhrzeit</label>
+              <input type="time" id="a-shootingZeit" name="shootingZeit">
+            </div>
+            </div>
+          </fieldset>
+      </section>
+
+      <section>
+        <h2>Die Feier</h2>
+          <div class="ablauf-zeiten">
+            <div class="field">
+              <label for="a-einlass">Einlass der Gäste</label>
+              <input type="time" id="a-einlass" name="einlass">
+            </div>
+            <div class="field">
+              <label for="a-einzug">Euer Einzug</label>
+              <input type="time" id="a-einzug" name="einzug">
+            </div>
+            <div class="field">
+              <label for="a-ende">Voraussichtliches Ende</label>
+              <input type="time" id="a-ende" name="ende">
+            </div>
+          </div>
+          <fieldset class="field choice">
+            <legend>Was ist geplant?</legend>
+            <div class="choice-grid">
+              <label><input type="checkbox" name="programm" value="Einzug"><span>Einzug</span></label>
+              <label><input type="checkbox" name="programm" value="Eröffnungstanz"><span>Eröffnungstanz</span></label>
+              <label><input type="checkbox" name="programm" value="Halay"><span>Halay</span></label>
+              <label><input type="checkbox" name="programm" value="Zeybek"><span>Zeybek</span></label>
+              <label><input type="checkbox" name="programm" value="Torte"><span>Torte</span></label>
+              <label><input type="checkbox" name="programm" value="Takı (Geschenke)"><span>Takı (Geschenke)</span></label>
+              <label><input type="checkbox" name="programm" value="Brautstrauß"><span>Brautstrauß</span></label>
+              <label><input type="checkbox" name="programm" value="Feuerwerk"><span>Feuerwerk</span></label>
+            </div>
+          </fieldset>
+      </section>
+
+      <section>
+        <h2>Gut zu wissen</h2>
+          <div class="field-row cols-2">
+            <div class="field">
+              <label for="a-kontaktName">Ansprechperson am Tag</label>
+              <input type="text" id="a-kontaktName" name="kontaktName" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="a-kontaktTelefon">Telefon der Ansprechperson</label>
+              <input type="tel" id="a-kontaktTelefon" name="kontaktTelefon" maxlength="60">
+            </div>
+          </div>
+            <div class="field">
+              <label for="a-wuensche">Personen, die unbedingt aufs Gruppenfoto sollen, und Wünsche</label>
+              <textarea id="a-wuensche" name="wuensche" maxlength="1500"></textarea>
+            </div>
+      </section>
+
+      <section>
+        <p class="ablauf-hinweis">Wir nutzen die Angaben nur für euren Auftrag. Mehr dazu in der <a href="datenschutz.html#ablauf" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        <button type="submit" class="btn btn-gold form-submit" id="ablaufSubmit">Ablauf absenden</button>
+        <p class="booking-status" id="ablaufStatus" role="alert"></p>
+      </section>
+    </form>
+  </div>
+
+  <div id="ablaufThanks" class="booking-thanks" hidden>
+    <h1 tabindex="-1">Danke, euer Ablauf ist da</h1>
+    <p>Wir melden uns zum Ablaufgespräch. Ändert sich etwas, schickt ihr den Fragebogen einfach noch einmal.</p>
+    <button type="button" class="btn btn-gold" id="ablaufNochmal">Angaben ändern</button>
+  </div>
+
+  <div id="ablaufInvalid" class="booking-thanks">
+    <h1>Dieser Link ist nicht vollständig</h1>
+    <p>Öffnet bitte den ganzen Link aus unserer Nachricht. Klappt es nicht, schreibt uns an <a href="mailto:info@ayfilms.de">info@ayfilms.de</a>.</p>
+  </div>
+</main>
+
+<footer class="booking-foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script src="js/ablauf.js"></script>
+</body>
+</html>

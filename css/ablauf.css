@@ -1,0 +1,14 @@
+/* Fragebogen zum Ablauf (ablauf.html), ergänzt css/buchung.css */
+.booking [hidden] { display: none; }
+.booking .ablauf-paar { margin-bottom: 10px; font-size: 15px; letter-spacing: 0.06em; color: #7d5f2a; }
+.ablauf-punkt { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
+.booking .ablauf-punkt legend { font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.ablauf-zeile { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 0 16px; }
+.ablauf-zeiten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; align-items: end; }
+.booking .field input[type="time"] { width: 100%; }
+.ablauf-hinweis { font-size: 15px; color: #57534a; }
+.ablauf-hinweis a { color: #7d5f2a; text-decoration: underline; }
+.booking-thanks .btn { margin-top: 28px; }
+@media (max-width: 560px) {
+  .ablauf-zeile, .ablauf-zeiten { grid-template-columns: minmax(0, 1fr); }
+}
