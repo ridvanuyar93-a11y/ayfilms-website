@@ -62,10 +62,9 @@ Ablauf beim Absenden: Termin in den Google Kalender (über das Skript
 Zapier übernimmt den neuen Termin danach wie bisher nach Notion. Die Feldnamen in
 `lib/booking.js` deshalb nicht umbenennen.
 
-Verschickt wird über das netcup-Postfach info@ayfilms.de, nicht über Gmail. `GMAIL_USER` ist
-hier nur die Adresse für die Kopie. Vercel braucht dafür:
-- `BOOKING_MAIL_PASSWORD` = Passwort des Postfachs info@ayfilms.de
-- `GMAIL_USER` = Gmail-Adresse für die Kopie der Buchungsmail
+Verschickt wird über Gmail, Antworten gehen an info@ayfilms.de. Nicht auf das netcup-Postfach
+umstellen: Outlook lehnt Mails von dort ab (Sperrliste S3150, getestet am 22.12.2026).
+Zusätzlich zu den Gmail-Variablen braucht Vercel:
 - `BOOKING_CALENDAR_URL` = Web-App-Adresse des Google-Skripts "AYFILMS Buchung zu Kalender" (endet auf `/exec`)
 - `BOOKING_CALENDAR_SECRET` = Wert der Skripteigenschaft `SECRET` (legt die Funktion `einrichten` im Skript an)
 

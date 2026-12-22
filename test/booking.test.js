@@ -67,7 +67,7 @@ test("Eingaben können keine zusätzlichen Felder oder HTML einschleusen", () =>
 async function submit(body, { env = "production", calendar = { ok: true }, mailFails = () => false } = {}) {
   const mails = [], calls = [];
   const old = { fetch: globalThis.fetch, transport: nodemailer.createTransport, error: console.error, log: console.log };
-  const vars = { VERCEL_ENV: env, BOOKING_CALENDAR_URL: "https://example.com/exec", BOOKING_CALENDAR_SECRET: "test", GMAIL_USER: "kopie@example.com", BOOKING_MAIL_PASSWORD: "test" };
+  const vars = { VERCEL_ENV: env, BOOKING_CALENDAR_URL: "https://example.com/exec", BOOKING_CALENDAR_SECRET: "test", GMAIL_USER: "kopie@example.com", GMAIL_APP_PASSWORD: "test" };
   const oldEnv = Object.fromEntries(Object.keys(vars).map((k) => [k, process.env[k]]));
   Object.assign(process.env, vars);
   console.error = console.log = () => {};
@@ -97,7 +97,7 @@ test("Buchung: Termin, E-Mail an info@ und Gmail, Bestätigung an beide Adressen
   assert.equal(r.calls[0].test, false);
   assert.equal(r.mails.length, 2);
   assert.deepEqual(r.mails[0].to, ["info@ayfilms.de", "kopie@example.com"]);
-  assert.ok(r.mails.every((m) => m.from === '"ayfilms" <info@ayfilms.de>' && m.account === "info@ayfilms.de"));
+  assert.ok(r.mails.every((m) => m.from === '"ayfilms" <kopie@example.com>' && m.account === "kopie@example.com"));
   assert.match(r.mails[0].subject, /^Neue Buchung – 14\.06\.2098/);
   assert.deepEqual(r.mails[1].to, ["braut@example.com", "braeutigam@example.com"]);
   assert.equal(r.mails[1].replyTo, "info@ayfilms.de");

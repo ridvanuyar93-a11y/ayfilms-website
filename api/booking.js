@@ -2,7 +2,6 @@ const nodemailer = require("nodemailer");
 const { validate, rows, calendarEvent, germanDate } = require("../lib/booking");
 
 const OFFICE = "info@ayfilms.de";
-const SMTP_HOST = "mx9831.netcup.net"; // Postfach info@ayfilms.de bei netcup
 const CALENDAR_TIMEOUT_MS = 20000;
 
 function escapeHtml(str) {
@@ -117,15 +116,14 @@ module.exports = async function handler(req, res) {
   const calendar = await addToCalendar(booking, test);
 
   const transporter = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: 465,
-    secure: true,
-    auth: { user: OFFICE, pass: process.env.BOOKING_MAIL_PASSWORD },
+    // Über Gmail, weil Outlook Mails von den netcup-Servern ablehnt (Sperrliste S3150, 22.12.2026)
+    service: "gmail",
+    auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
     connectionTimeout: 8000,
     greetingTimeout: 8000,
     socketTimeout: 12000
   });
-  const from = `"ayfilms" <${OFFICE}>`;
+  const from = `"ayfilms" <${process.env.GMAIL_USER}>`;
 
   let officeSent = true;
   let mailError = "";
