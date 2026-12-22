@@ -276,6 +276,14 @@
         return;
       }
 
+      // Mindestens 6 Ziffern, damit nicht nur "+49" oder "-" drinsteht
+      if (data.phone.replace(/\D/g, "").length < 6) {
+        statusEl.textContent = "Bitte tragt eure Telefonnummer ein, damit wir euch erreichen.";
+        statusEl.className = "form-status err";
+        formEl.querySelector('input[name="phone"]').focus();
+        return;
+      }
+
       // ISO-Datumsstrings (JJJJ-MM-TT) lassen sich direkt vergleichen
       if (data.date && data.date < todayISO()) {
         statusEl.textContent = "Bitte prüft euer Hochzeitsdatum – es liegt in der Vergangenheit. Wenn es noch nicht feststeht, lasst das Feld einfach leer.";
