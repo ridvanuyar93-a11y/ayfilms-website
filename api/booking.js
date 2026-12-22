@@ -143,7 +143,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({
       error: "Die Buchung konnte nicht übermittelt werden.",
       // Nur in der Testversion, damit die Ursache auf der Seite steht
-      ...(test && { detail: `Kalender: ${calendar}, E-Mail: ${mailError}, Absender: ${sender || "fehlt"}, Passwortlänge: ${password.length}` })
+      ...(test && { detail: `Kalender: ${calendar}, E-Mail: ${mailError}, Absender: ${sender || "fehlt"}` })
     });
   }
 

@@ -128,7 +128,7 @@ test("Mailfehler", async () => {
   assert.equal(all.status, 500);
   assert.equal(all.json.detail, undefined);
   const inTest = await submit(input(), { env: "preview", calendar: { ok: true, tested: true }, mailFails: () => true });
-  assert.equal(inTest.json.detail, "Kalender: tested, E-Mail: unbekannt, Absender: kopie@example.com, Passwortlänge: 16");
+  assert.equal(inTest.json.detail, "Kalender: tested, E-Mail: unbekannt, Absender: kopie@example.com");
 });
 
 test("Spam und falsche Angaben lösen nichts aus und melden keinen Erfolg", async () => {
