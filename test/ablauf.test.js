@@ -7,7 +7,7 @@ const { BEREICHE, PROGRAMM, tokenBauen, tokenLesen, lesen, vorbei } = require(".
 
 // Erfundene Daten
 const PAAR = { id: "0123456789abcdef0123456789abcdef", namen: "Mira & Çağla", datum: "2098-06-12" };
-const ANTWORTEN = { brautOrt: "Teststraße 1, Teststadt", brautZeit: "09:30", programm: ["Halay", "Quatsch", "Einzug"], wuensche: "Oma <b>Ayşe</b>\nOnkel Can" };
+const ANTWORTEN = { brautOrt: "Teststraße 1, Teststadt", brautZeit: "09:30", programm: ["Zeybek", "Quatsch", "Einzug"], wuensche: "Oma <b>Ayşe</b>\nOnkel Can" };
 
 test("Link: eigener wird gelesen, veränderter und fremder nicht", () => {
   const t = tokenBauen(PAAR, "geheim");
@@ -21,10 +21,10 @@ test("Link: eigener wird gelesen, veränderter und fremder nicht", () => {
 test("Angaben: nur Ausgefülltes, nur Bekanntes, ohne HTML", () => {
   assert.deepEqual(lesen(ANTWORTEN), [
     ["Vor der Feier", [["Vorbereitung Braut, Adresse", "Teststraße 1, Teststadt"], ["Vorbereitung Braut, Beginn", "09:30 Uhr"]]],
-    ["Die Feier", [["Geplant", "Einzug, Halay"]]],
+    ["Die Feier", [["Geplant", "Einzug, Zeybek"]]],
     ["Gut zu wissen", [["Gruppenfoto und Wünsche", "Oma b Ayşe /b / Onkel Can"]]]
   ]);
-  assert.deepEqual(lesen({ brautZeit: "25:00", fremd: "x", programm: "Halay" }), []);
+  assert.deepEqual(lesen({ brautZeit: "25:00", fremd: "x", programm: "Zeybek" }), []);
   assert.deepEqual(lesen(null), []);
 });
 
