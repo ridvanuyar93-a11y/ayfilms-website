@@ -113,7 +113,7 @@ module.exports = async function handler(req, res) {
   const test = process.env.VERCEL_ENV !== "production";
   const prefix = test ? "[TEST] " : "";
 
-  const calendar = await addToCalendar(booking, test);
+  const calendar = await addToCalendar(booking, false); // NUR für den einmaligen Echttest, nicht übernehmen
 
   // Leerzeichen und Umbrüche vom Kopieren entfernen (Google zeigt App-Passwörter in Vierergruppen)
   const sender = String(process.env.GMAIL_USER || "").trim();
