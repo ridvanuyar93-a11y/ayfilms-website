@@ -813,6 +813,16 @@ p { margin: 0; }
 .film-play:hover { border-color: var(--gold); transform: scale(1.06); }
 .film-play svg { width: 22px; height: 22px; margin-left: 3px; color: var(--gold); }
 
+.film-note {
+  max-width: 460px;
+  margin: 0 auto;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--on-dark);
+}
+.film-note a { color: var(--on-dark); text-decoration: underline; }
+
 .film-content h2 {
   font-size: clamp(32px, 5.6vw, 52px);
   font-style: italic;

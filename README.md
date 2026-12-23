@@ -96,6 +96,7 @@ index.html          Hauptseite
 impressum.html       Impressum (Platzhalter)
 datenschutz.html      Datenschutzerklärung (Platzhalter)
 css/style.css        Gesamtes Styling
+css/fonts.css        Schriften (liegen in fonts/, nicht von Google laden)
 js/main.js           Navigation, Lightbox, Formular-Logik
 img/                 Fotos (Galerie, Hero-Poster, Bewertungs-Screenshot)
 videos/hero.mp4       Komprimiertes Hero-/Reel-Video
