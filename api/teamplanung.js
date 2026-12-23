@@ -8,6 +8,7 @@ const FEHLER = {
   voll: [409, "Da war jemand schneller, der Tag ist jetzt voll."],
   eingeteilt: [409, "Du bist an dem Tag schon eingeteilt. Klappt es nicht, ruf bitte Ridvan an."],
   weg: [409, "Für diesen Tag wird niemand mehr gesucht."],
+  "zu neu": [409, "Diese Buchung ist noch ganz neu. Versuch es bitte morgen noch einmal."],
   "beschäftigt": [503, "Das hat nicht geklappt. Tippe bitte in einer Minute noch einmal."]
 };
 const KAPUTT = [502, "Das hat nicht geklappt. Lade die Seite bitte neu und schau, ob deine Antwort da ist."];
