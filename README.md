@@ -110,16 +110,17 @@ in der Übersicht unter dem Titelbild und im Paket selbst.
 
 ## 9. Teamplanung (teamplanung.html)
 
-Ein gemeinsamer Link für Ridvan und die Teamleiter: `teamplanung.html#<Unterschrift>`. Jeder wählt seinen Namen und tippt je Tag
-auf "Kann" oder "Kann nicht". Die Seite zeigt nur Datum, Zahl der Aufträge und wer eingeplant ist, keine Kundendaten.
-Jeder kann an jedem Tag "Kann" wählen, auch wenn schon alles vergeben ist. Wer den Auftrag bekommt, entscheidet Ridvan.
+Dieselbe Seite, zwei Links (`teamplanung.html#<Unterschrift>`). Gelb heißt frei, und Gelb tippt man an.
 
-Rechnen und Speichern macht das Google-Skript "AYFILMS Notion-Automationen" (Datei `Teamplanung`), `api/teamplanung.js`
-reicht nur weiter. Neue Teamleiter in `TEAM_LEITER` (Skript) und `NAMEN` (`js/teamplanung.js`) eintragen. Einen neuen Link
-macht `teamLinkErneuern` im Skript, der alte gilt dann nicht mehr. Testversionen speichern nichts.
+- Link für die Gruppe: Can, Fevzi und Furkan wählen einmal ihren Namen und tippen an, an welchen Tagen sie können, auch wenn schon
+  alles vergeben ist. Sie sehen nur Datum, Zahl der Aufträge und wer eingeplant ist, keine Kundendaten.
+- Ridvans eigener Link: zeigt zusätzlich Paare und Orte (`chef`, `liste`). Ein Tipp auf einen Auftrag teilt ein, tauscht oder macht
+  wieder frei. Das steht sofort in Notion ("Einsätze"), die Kalender-Einladung verschickt danach das Skript. Nie weitergeben.
 
-Die Übersicht unten zeigt je Monat ein Feld pro Auftrag: wer in Notion schon als Teamleiter eingetragen ist (`geplant`) und wie viele Aufträge noch
-keinen haben (`offen`). Beides liefert das Google-Skript.
+Welche Ansicht erscheint, entscheidet das Google-Skript "AYFILMS Notion-Automationen" (Datei `Teamplanung`) anhand des Links.
+`api/teamplanung.js` reicht nur weiter. Neue Teamleiter in `TEAM_LEITER` (Skript) und `NAMEN` (`js/teamplanung.js`) eintragen, dazu eine
+Farbe in `css/teamplanung.css`. Neue Links machen `teamLinkErneuern` (Gruppe) und `teamChefLinkErneuern` (Ridvan) im Skript, der alte gilt
+dann nicht mehr. Testversionen speichern nichts.
 
 ## 10. Änderungswünsche (aenderungen.html)
 

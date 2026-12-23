@@ -32,6 +32,16 @@ test("Lesen und Antworten werden weitergereicht, nur bekannte Felder", async () 
   assert.deepEqual(b.calls, [{ art: "team", token: TOKEN, aktion: "antwort", wer: "can", tag: "2098-03-13", wahl: "ja", test: true }]);
 });
 
+test("Ridvans Link: Einteilen geht nur vollständig durch, chef kommt mit", async () => {
+  const gut = { token: TOKEN, aktion: "einteilen", projekt: "0".repeat(8) + "-0000-0000-0000-" + "0".repeat(12), wer: "can", vorher: "", zusage: "" };
+  const a = await ruf({ ...gut, fremd: 1 }, { google: { ok: true, chef: true, tage: TAGE } });
+  assert.deepEqual([a.code, a.body, a.calls], [200, { ok: true, tage: TAGE, chef: true }, [{ art: "team", ...gut, test: false }]]);
+  const b = await ruf({ ...gut, wer: "" }, { google: { ok: false, error: "anders", chef: true, tage: TAGE } });
+  assert.equal(b.code, 409);
+  assert.equal(b.body.chef, true);
+  for (const x of [{ projekt: "../x" }, { projekt: undefined }, { wer: "<b>" }, { wer: undefined }, { vorher: undefined }, { zusage: "Egal" }]) assert.equal((await ruf({ ...gut, ...x })).calls.length, 0);
+});
+
 test("Ungültiges erreicht das Google-Skript nicht", async () => {
   const gut = { token: TOKEN, aktion: "antwort", wer: "can", tag: "2098-03-13", wahl: "ja" };
   for (const body of [null, "kaputt", {}, { token: "kurz" }, { ...gut, wahl: "x" }, { ...gut, wahl: undefined }, { ...gut, tag: "morgen" }, { ...gut, wer: "<b>" }, { ...gut, wer: undefined }]) {

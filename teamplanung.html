@@ -15,31 +15,35 @@
 <header class="booking-head"><a href="index.html">AYFILMS</a></header>
 
 <main class="booking-main">
-  <h1>Wann habt ihr Zeit?</h1>
-  <p class="team-intro">Wähle deinen Namen und tippe an, an welchen Tagen du kannst. Du kannst dich an jedem Tag melden. Wer welchen Auftrag bekommt, entscheidet Ridvan.</p>
   <p class="team-meldung" id="teamMeldung" role="status">Wird geladen …</p>
   <button type="button" class="btn btn-gold" id="teamNochmal" hidden>Noch einmal laden</button>
 
-  <div id="teamPlan" hidden>
-    <div class="team-wahl" id="teamNamen" role="group" aria-label="Dein Name"></div>
-    <div class="team-wahl team-monate" id="teamMonate" role="group" aria-label="Monat"></div>
-    <h2 id="teamMonat"></h2>
-    <p class="team-stand" id="teamStand" role="status"></p>
-    <div id="teamTage"></div>
+  <section class="team-wer" id="teamWer" hidden>
+    <h1>Wer bist du?</h1>
+    <div id="teamNamen"></div>
+  </section>
 
-    <section class="team-plan" aria-labelledby="teamPlanTitel">
-      <h2 id="teamPlanTitel">Wer ist eingeplant?</h2>
-      <div class="team-blaettern">
-        <button type="button" id="teamZurueck" aria-label="Voriger Monat">‹</button>
-        <b id="teamPlanMonat" aria-live="polite"></b>
-        <button type="button" id="teamWeiter" aria-label="Nächster Monat">›</button>
-      </div>
-      <div class="team-zahlen" id="teamZahlen"></div>
-      <div class="team-koepfe" id="teamKoepfe"></div>
-      <div id="teamPlanTage"></div>
-    </section>
-  </div>
+  <section id="teamPlan" hidden>
+    <h1>Teamplanung</h1>
+    <div class="team-intro"><span id="teamIntro"></span><button type="button" id="teamIch"></button></div>
+    <div class="team-monat">
+      <button type="button" id="teamZurueck" aria-label="Voriger Monat">‹</button>
+      <h2 id="teamMonat" aria-live="polite"></h2>
+      <button type="button" id="teamWeiter" aria-label="Nächster Monat">›</button>
+    </div>
+    <div class="team-zahlen" id="teamZahlen"></div>
+    <div id="teamTage"></div>
+  </section>
 </main>
+
+<dialog class="team-blatt" id="teamBlatt" aria-labelledby="teamBlattTitel">
+  <h2 id="teamBlattTitel"></h2>
+  <p id="teamBlattText"></p>
+  <div id="teamPersonen"></div>
+  <button type="button" class="team-unten" id="teamFrei">Wieder frei machen</button>
+  <button type="button" class="team-unten" id="teamZu">Abbrechen</button>
+</dialog>
+<div class="team-info" id="teamInfo" role="status" hidden><span id="teamInfoText"></span><button type="button" id="teamRueck">Rückgängig</button></div>
 
 <footer class="booking-foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 <script src="js/teamplanung.js"></script>
