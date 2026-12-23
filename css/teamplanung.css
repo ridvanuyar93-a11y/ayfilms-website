@@ -33,13 +33,31 @@
 .team-blaettern b { font-size: 19px; font-weight: 500; }
 .team-blaettern button { width: 46px; height: 46px; border: 1px solid #d8d2c5; border-radius: 4px; background: var(--bg-elevated); color: var(--ink); font: 400 24px/1 var(--sans); cursor: pointer; }
 .team-blaettern button:disabled { opacity: 0.35; cursor: default; }
-.team-plan table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.team-plan th, .team-plan td { height: 44px; padding: 4px 2px; border-bottom: 1px solid var(--line); text-align: center; font-size: 17px; font-weight: 500; }
-.team-plan thead th { font-size: 14px; color: var(--label); }
-.team-plan tr > :first-child { width: 19%; text-align: left; white-space: nowrap; }
-.team-ist { font-weight: 700; color: #1f6b45; }
-.team-frage, .team-plan .team-offen { font-weight: 700; color: #7d5f2a; }
-.team-legende { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--label); }
+.team-plan .ridvan { --farbe: #1f4e79; }
+.team-plan .can { --farbe: #86376a; }
+.team-plan .fevzi { --farbe: #1f6b45; }
+.team-plan .furkan { --farbe: #a8450f; }
+.team-zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.team-zahlen div { padding: 10px 4px; border-radius: 6px; background: var(--bg-elevated-2); text-align: center; }
+.team-zahlen b { display: block; font-size: 30px; font-weight: 500; line-height: 1.15; }
+.team-zahlen span { font-size: 15px; }
+.team-zahlen .frei { background: #f6e3b4; color: #5c4310; }
+.team-koepfe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; margin: 16px 0 10px; font-size: 16px; color: var(--label); }
+.team-koepfe b { font-weight: 500; }
+.team-koepfe span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; background: var(--farbe, #d8d2c5); }
+.team-koepfe [class] { font-weight: 500; color: var(--farbe); }
+.team-plantag { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.team-datum { text-align: center; line-height: 1.1; }
+.team-datum span { display: block; font-size: 15px; color: var(--label); }
+.team-datum b { font-size: 26px; font-weight: 500; }
+.team-felder { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.team-feld { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; border: 2px solid var(--farbe); border-radius: 6px; background: var(--farbe); color: #fff; font-size: 16px; font-weight: 500; line-height: 1.2; }
+.team-feld small { font-size: 13px; font-weight: 400; }
+.team-feld.wartet { background: var(--bg-elevated); color: var(--farbe); }
+.team-feld.frei { border: 2px dashed #b98a2c; background: #fdf6e3; color: #5c4310; }
+@media (max-width: 440px) {
+  .team-koepfe { display: grid; grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 380px) {
   .team-tag { grid-template-columns: 3.6em minmax(0, 1fr) auto; gap: 2px 6px; }
   .team-knoepfe button { padding: 6px 7px; font-size: 15px; }

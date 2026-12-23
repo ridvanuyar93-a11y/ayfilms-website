@@ -69,39 +69,44 @@
     return z;
   }
 
-  // Wer in Notion schon als Teamleiter eingetragen ist, unabhängig von den Antworten oben
+  // Wer in Notion schon als Teamleiter eingetragen ist, unabhängig von den Antworten oben. Jeder Auftrag ist ein Feld.
+  function planTag(t) {
+    var z = neu("div", "team-plantag"), links = neu("div", "team-datum"), felder = neu("ul", "team-felder");
+    links.appendChild(neu("span", "", datum(t.tag, { weekday: "short" }).replace(".", "")));
+    links.appendChild(neu("b", "", datum(t.tag, { day: "numeric" })));
+    z.appendChild(links);
+    Object.keys(NAMEN).filter(function (k) { return t.geplant[k]; }).forEach(function (k) {
+      var fest = t.geplant[k] === "eingeteilt", feld = neu("li", "team-feld " + k + (fest ? "" : " wartet"), NAMEN[k]);
+      if (!fest) feld.appendChild(neu("small", "", "angefragt"));
+      felder.appendChild(feld);
+    });
+    for (var i = 0; i < t.offen; i++) felder.appendChild(neu("li", "team-feld frei", "frei"));
+    z.appendChild(felder);
+    return z;
+  }
+
   function uebersicht(monate) {
     if (monate.indexOf(planMonat) < 0) planMonat = monat;
-    var i = monate.indexOf(planMonat), kopf = neu("tr"), koepfe = neu("thead"), zeilen = neu("tbody");
+    var i = monate.indexOf(planMonat), liste = imMonat(planMonat);
+    var summe = function (f) { return liste.reduce(function (n, t) { return n + f(t); }, 0); };
+    var alle = summe(function (t) { return t.auftraege; }), offene = summe(function (t) { return t.offen; });
     el("teamPlanMonat").textContent = datum(planMonat + "-01", { month: "long", year: "numeric" });
     [["teamZurueck", monate[i - 1]], ["teamWeiter", monate[i + 1]]].forEach(function (k) {
       el(k[0]).disabled = !k[1];
       el(k[0]).onclick = function () { planMonat = k[1]; uebersicht(monate); };
     });
-    ["Tag"].concat(Object.keys(NAMEN).map(function (k) { return NAMEN[k]; }), "Offen").forEach(function (text) {
-      var th = neu("th", "", text);
-      th.scope = "col";
-      kopf.appendChild(th);
-    });
-    koepfe.appendChild(kopf);
-    imMonat(planMonat).forEach(function (t) {
-      var z = neu("tr"), tag = neu("th", "", kurz(t.tag));
-      tag.scope = "row";
-      z.appendChild(tag);
-      Object.keys(NAMEN).forEach(function (k) {
-        var stand = t.geplant[k], zelle = neu("td"), zeichen;
-        if (stand) {
-          zeichen = neu("span", stand === "eingeteilt" ? "team-ist" : "team-frage", stand === "eingeteilt" ? "✓" : "?");
-          zeichen.setAttribute("role", "img");
-          zeichen.setAttribute("aria-label", TEXT[stand]);
-          zelle.appendChild(zeichen);
-        }
-        z.appendChild(zelle);
-      });
-      z.appendChild(neu("td", "team-offen", t.offen ? String(t.offen) : ""));
-      zeilen.appendChild(z);
-    });
-    fuellen(el("teamTabelle"), [koepfe, zeilen]);
+    fuellen(el("teamZahlen"), [[alle, alle === 1 ? "Auftrag" : "Aufträge", ""], [alle - offene, "vergeben", ""], [offene, "frei", offene ? "frei" : ""]].map(function (x) {
+      var d = neu("div", x[2]);
+      d.appendChild(neu("b", "", String(x[0])));
+      d.appendChild(neu("span", "", x[1]));
+      return d;
+    }));
+    fuellen(el("teamKoepfe"), Object.keys(NAMEN).map(function (k) {
+      var n = summe(function (t) { return t.geplant[k] ? 1 : 0; }), kopf = neu("span", n ? k : "", NAMEN[k] + " ");
+      kopf.appendChild(neu("b", "", n + "×"));
+      return kopf;
+    }));
+    fuellen(el("teamPlanTage"), liste.map(planTag));
   }
 
   function zeichnen() {
