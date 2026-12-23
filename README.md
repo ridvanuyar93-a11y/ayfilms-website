@@ -140,6 +140,16 @@ Buchung steht sie als "Feedback erlaubt" im Kalendertermin. Der Google-Knopf auf
 `GOOGLE_LINK` in `js/feedback.js` eingetragen ist, und zwar für jedes Paar, egal mit welchen Noten. Noch hat Ayfilms
 keinen Google-Eintrag mit Bewertungen (Stand 23.12.2026).
 
+## 12. Nachfrage nach fünf Tagen (api/nachfassen.js)
+
+Das Google-Skript "AYFILMS Notion-Automationen" (Datei `Nachfassen`) fragt Paare fünf Tage nach unserer Antwort einmal kurz nach.
+Vorher fragt es hier je Paar: Kam seit der Anfrage eine Mail an info@ayfilms.de, und wann ging die letzte Mail an das Paar?
+Dafür werden die Ordner schreibgeschützt durchsucht (ohne Entwürfe). Betreff und Text werden nie geladen, zurück gehen nur
+Ja oder Nein und ein Datum. Klappt das nicht, verschickt das Skript nichts.
+
+Nötig ist `INFO_MAIL_PASSWORD` (siehe 7.). Der Schlüssel liegt nur in den Skripteigenschaften (`NACHFASSEN_SCHLUESSEL`),
+im Code steht seine Prüfsumme. Abschalten: `nachfassenAnhalten` im Google-Skript.
+
 ## Projektstruktur
 
 ```
