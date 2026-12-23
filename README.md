@@ -25,6 +25,9 @@ mit der Variable `CONTACT_TO` an eine andere Adresse):
    - `GMAIL_APP_PASSWORD` = das generierte App-Passwort (16 Zeichen, ohne Leerzeichen)
 3. Neu deployen (`npx vercel --prod`), damit die Variablen greifen.
 
+**Wird das Passwort des Google-Kontos geändert, löscht Google das App-Passwort.** Dann verschickt die Website keine
+Mails mehr. Neues App-Passwort anlegen, bei `GMAIL_APP_PASSWORD` für Production und Preview eintragen, neu deployen.
+
 Ohne diese zwei Variablen gibt das Formular einen Fehler zurück — die Seite selbst
 funktioniert trotzdem ganz normal.
 
