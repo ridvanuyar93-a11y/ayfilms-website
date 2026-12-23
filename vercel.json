@@ -5,6 +5,11 @@
     "api/ablauf.js": { "maxDuration": 60 },
     "api/antworten.js": { "maxDuration": 60 }
   },
+  "rewrites": [
+    { "source": "/pakete", "destination": "/pakete.html" },
+    { "source": "/pakete-schweiz", "destination": "/pakete-schweiz.html" },
+    { "source": "/pakete-standesamt", "destination": "/pakete-standesamt.html" }
+  ],
   "headers": [
     {
       "source": "/videos/(.*)",
