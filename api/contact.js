@@ -24,6 +24,13 @@ function cleanInstagram(v) {
   return /^[A-Za-z0-9._]{1,30}$/.test(h) ? h : "";
 }
 
+// Auswahlfelder: nur die Werte aus dem Formular (index.html) annehmen
+const GUESTS = ["bis 100", "100 bis 250", "250 bis 400", "über 400"];
+const EVENTS = ["Ganzer Hochzeitstag", "Standesamt", "Henna oder Verlobung", "Mehreres davon"];
+function pick(v, allowed) {
+  return allowed.includes(v) ? v : "";
+}
+
 // Herkunftsdaten (UTM etc.) bereinigen: nur bekannte Felder, kurz, ohne Steuerzeichen
 function cleanAttribution(a) {
   const out = {};
@@ -57,6 +64,13 @@ module.exports = async function handler(req, res) {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const { name, email, phone, date, location, country, message, company } = body;
     const instagram = cleanInstagram(body.instagram);
+    const guests = pick(body.guests, GUESTS);
+    const event = pick(body.event, EVENTS);
+    // Steht im Mailtext unter "Nachricht:", weil das Google-Skript genau diesen Teil nach Notion übernimmt
+    const messageText = [
+      [guests ? `Gäste: ${guests}` : "", event ? `Begleitung: ${event}` : ""].filter(Boolean).join("\n"),
+      message
+    ].filter(Boolean).join("\n\n");
     const attr = cleanAttribution(body.attribution);
     const source = describeSource(attr);
 
@@ -98,7 +112,7 @@ module.exports = async function handler(req, res) {
       date ? `Datum: ${date}` : null,
       location ? `Location / Ort: ${location}` : null,
       country ? `Land: ${country}` : null,
-      message ? `Nachricht:\n${message}` : null,
+      messageText ? `Nachricht:\n${messageText}` : null,
       "",
       "--- Herkunft ---",
       `Quelle: ${source}`,
@@ -123,6 +137,8 @@ module.exports = async function handler(req, res) {
           ${date ? `<tr><td style="color:#888;">Datum</td><td>${escapeHtml(date)}</td></tr>` : ""}
           ${location ? `<tr><td style="color:#888;">Location / Ort</td><td>${escapeHtml(location)}</td></tr>` : ""}
           ${country ? `<tr><td style="color:#888;">Land</td><td>${escapeHtml(country)}</td></tr>` : ""}
+          ${guests ? `<tr><td style="color:#888;">Gäste</td><td>${escapeHtml(guests)}</td></tr>` : ""}
+          ${event ? `<tr><td style="color:#888;">Begleitung</td><td>${escapeHtml(event)}</td></tr>` : ""}
         </table>
         ${message ? `<p style="margin-top:18px;color:#888;">Nachricht:</p><p style="white-space:pre-wrap;">${escapeHtml(message)}</p>` : ""}
         <hr style="border:none;border-top:1px solid #ddd;margin:20px 0 10px;">

@@ -258,6 +258,12 @@
         return;
       }
 
+      // Fehlt das Feld (alte Seite noch im Browser-Speicher), geht die Anfrage trotzdem raus
+      function optional(name) {
+        var el = formEl.querySelector('select[name="' + name + '"]');
+        return el ? el.value : "";
+      }
+
       var data = {
         name: formEl.querySelector('input[name="name"]').value.trim(),
         email: formEl.querySelector('input[name="email"]').value.trim(),
@@ -266,6 +272,8 @@
         date: formEl.querySelector('input[name="date"]').value,
         location: formEl.querySelector('input[name="location"]').value.trim(),
         country: formEl.querySelector('select[name="country"]').value,
+        guests: optional('guests'),
+        event: optional('event'),
         message: formEl.querySelector('textarea[name="message"]').value.trim(),
         attribution: attribution
       };
