@@ -55,7 +55,7 @@
     fetch("/api/ablauf", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: token, antworten: collect() })
+      body: JSON.stringify({ token: token, antworten: collect(), feedback: el("a-feedback").checked })
     })
       .then(function (res) { return res.json(); })
       .then(function (answer) {

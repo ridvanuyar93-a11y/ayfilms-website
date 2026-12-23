@@ -4,6 +4,7 @@
     "api/booking.js": { "maxDuration": 60 },
     "api/ablauf.js": { "maxDuration": 60 },
     "api/aenderungen.js": { "maxDuration": 60 },
+    "api/feedback.js": { "maxDuration": 60 },
     "api/antworten.js": { "maxDuration": 60 },
     "api/teamplanung.js": { "maxDuration": 60 }
   },

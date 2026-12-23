@@ -127,6 +127,19 @@ E-Mail ans Büro. Im Link steht auch die Frist (4 Wochen ab der Liefernachricht,
 nimmt die Seite nichts mehr an und verweist auf info@ayfilms.de. Die Seite gibt nie gespeicherte Wünsche aus. Der Entwurf liegt bis zum Absenden nur im Browser.
 Die Auswahl (Highlightfilm, Hochzeitsfilm ...) steht in `lib/aenderungen.js` und in `js/aenderungen.js`.
 
+## 11. Feedback (feedback.html)
+
+Nach der Lieferung bekommt ein Paar eine Mail mit einem Link `feedback.html#...`, aufgebaut und geprüft wie beim
+Fragebogen (Abschnitt 6). Dahinter steht bei anderen Anlässen `/v` (Verlobung) oder `/x` (kein Glückwunsch).
+Die Antworten gehen über `api/feedback.js` an das Google-Skript (Datei `Feedback`), dort entsteht eine Zeile in der
+Notion-Liste "Feedback". Zusätzlich geht eine E-Mail ans Büro.
+
+Die Mail darf nur an Paare gehen, die zugestimmt haben: freiwilliges Häkchen in `buchung.html`, `ablauf.html` und
+`aenderungen.html`. Der Wortlaut steht in `lib/feedback.js` und wird mit der Zustimmung in Notion gespeichert. Bei einer
+Buchung steht sie als "Feedback erlaubt" im Kalendertermin. Der Google-Knopf auf der Danke-Seite erscheint, sobald
+`GOOGLE_LINK` in `js/feedback.js` eingetragen ist, und zwar für jedes Paar, egal mit welchen Noten. Noch hat Ayfilms
+keinen Google-Eintrag mit Bewertungen (Stand 23.12.2026).
+
 ## Projektstruktur
 
 ```

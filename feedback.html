@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Euer Feedback — ayfilms</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/buchung.css">
+<link rel="stylesheet" href="css/ablauf.css">
+<link rel="stylesheet" href="css/feedback.css">
+</head>
+<body class="booking">
+<header class="booking-head"><a href="index.html">AYFILMS</a></header>
+
+<main class="booking-main">
+  <div id="feedbackView" hidden>
+    <div class="booking-intro">
+      <p class="ablauf-paar" id="feedbackPaar"></p>
+      <h1>Wie war es mit uns?</h1>
+      <p>Danke für euer Vertrauen<span id="feedbackGlueck"></span>! Es war uns eine Freude, euch zu begleiten.</p>
+      <p>Eure Meinung ist uns sehr wichtig. Seid gern ganz ehrlich, auch wenn etwas nicht gepasst hat. Über Verbesserungsvorschläge freuen wir uns genauso wie über Lob.</p>
+    </div>
+
+    <form id="feedbackForm" novalidate>
+      <section>
+        <p class="ablauf-hinweis noten-hinweis">Nur die erste Frage ist nötig, alles andere ist freiwillig.</p>
+        <fieldset class="field choice noten">
+          <legend>Wie zufrieden seid ihr insgesamt?<span class="nur-vorlesen"> 1 heißt gar nicht, 5 heißt sehr zufrieden.</span></legend>
+          <div class="choice-grid"><label><input type="radio" name="gesamt" value="1"><span>1</span></label><label><input type="radio" name="gesamt" value="2"><span>2</span></label><label><input type="radio" name="gesamt" value="3"><span>3</span></label><label><input type="radio" name="gesamt" value="4"><span>4</span></label><label><input type="radio" name="gesamt" value="5"><span>5</span></label></div>
+          <p class="noten-enden" aria-hidden="true"><span>gar nicht</span><span>sehr zufrieden</span></p>
+          <p class="field-error" id="feedbackFehler" role="alert"></p>
+        </fieldset>
+        <fieldset class="field choice noten">
+          <legend>Planung und Absprachen vorher</legend>
+          <div class="choice-grid"><label><input type="radio" name="planung" value="1"><span>1</span></label><label><input type="radio" name="planung" value="2"><span>2</span></label><label><input type="radio" name="planung" value="3"><span>3</span></label><label><input type="radio" name="planung" value="4"><span>4</span></label><label><input type="radio" name="planung" value="5"><span>5</span></label></div>
+        </fieldset>
+        <fieldset class="field choice noten">
+          <legend>Unser Team an eurem Tag</legend>
+          <div class="choice-grid"><label><input type="radio" name="team" value="1"><span>1</span></label><label><input type="radio" name="team" value="2"><span>2</span></label><label><input type="radio" name="team" value="3"><span>3</span></label><label><input type="radio" name="team" value="4"><span>4</span></label><label><input type="radio" name="team" value="5"><span>5</span></label></div>
+        </fieldset>
+        <fieldset class="field choice noten">
+          <legend>Eure Fotos</legend>
+          <div class="choice-grid"><label><input type="radio" name="fotos" value="1"><span>1</span></label><label><input type="radio" name="fotos" value="2"><span>2</span></label><label><input type="radio" name="fotos" value="3"><span>3</span></label><label><input type="radio" name="fotos" value="4"><span>4</span></label><label><input type="radio" name="fotos" value="5"><span>5</span></label></div>
+        </fieldset>
+        <fieldset class="field choice noten">
+          <legend>Euer Film</legend>
+          <div class="choice-grid"><label><input type="radio" name="film" value="1"><span>1</span></label><label><input type="radio" name="film" value="2"><span>2</span></label><label><input type="radio" name="film" value="3"><span>3</span></label><label><input type="radio" name="film" value="4"><span>4</span></label><label><input type="radio" name="film" value="5"><span>5</span></label></div>
+        </fieldset>
+      </section>
+
+      <section>
+        <div class="field">
+          <label for="f-gefallen">Was hat euch besonders gefallen?</label>
+          <textarea id="f-gefallen" name="gefallen" maxlength="1500"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-besser">Was hat nicht gepasst, und was können wir besser machen?</label>
+          <textarea id="f-besser" name="besser" maxlength="1500"></textarea>
+        </div>
+        <div class="consent">
+          <input type="checkbox" id="f-zitat" name="zitat">
+          <label for="f-zitat">Ayfilms darf unsere Worte mit unseren Vornamen auf der Website und bei Instagram zeigen. Das können wir jederzeit widerrufen. <span class="opt">(freiwillig)</span></label>
+        </div>
+      </section>
+
+      <section>
+        <p class="ablauf-hinweis">Mehr dazu, was mit euren Angaben passiert, steht in der <a href="datenschutz.html#feedback" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        <button type="submit" class="btn btn-gold form-submit" id="feedbackSubmit">Feedback absenden</button>
+        <p class="booking-status" id="feedbackStatus" role="alert"></p>
+      </section>
+    </form>
+  </div>
+
+  <div id="feedbackThanks" class="booking-thanks" hidden>
+    <h1 tabindex="-1">Danke für euer Feedback</h1>
+    <p>Es ist bei uns angekommen. Schön, dass ihr euch die Zeit genommen habt. Wir wünschen euch alles Liebe für euren gemeinsamen Weg.</p>
+    <!-- Sieht jedes Paar, egal welche Noten es gegeben hat. Nur Zufriedene zu fragen, verbietet Google. -->
+    <div id="feedbackGoogle" hidden>
+      <p>Mögt ihr eure Erfahrung auch bei Google teilen? Das hilft anderen Paaren bei der Suche. Es ist freiwillig, und was ihr schreibt, entscheidet ihr.</p>
+      <a class="btn btn-gold" id="feedbackGoogleLink" target="_blank" rel="noopener">Bei Google bewerten</a>
+    </div>
+  </div>
+
+  <div id="feedbackInvalid" class="booking-thanks">
+    <h1>Dieser Link ist nicht vollständig</h1>
+    <p>Öffnet bitte den ganzen Link aus unserer Nachricht. Klappt es nicht, schreibt uns an <a href="mailto:info@ayfilms.de">info@ayfilms.de</a>.</p>
+  </div>
+</main>
+
+<footer class="booking-foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script src="js/feedback.js"></script>
+</body>
+</html>

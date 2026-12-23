@@ -1,5 +1,6 @@
 const { germanDate } = require("../lib/booking");
 const { linkLesen, lesen, vorbei } = require("../lib/ablauf");
+const { ERLAUBNIS } = require("../lib/feedback");
 const { UNGUELTIG, escapeHtml, toNotion, mailAnsBuero } = require("../lib/buero");
 
 const NOTION_NOTE = {
@@ -45,7 +46,7 @@ module.exports = async function handler(req, res) {
   const bereiche = lesen(body.antworten);
   if (!bereiche.length) return res.status(400).json({ error: "Bitte füllt mindestens ein Feld aus." });
 
-  const notion = await toNotion({ art: "ablauf", token: body.token, test, bereiche });
+  const notion = await toNotion({ art: "ablauf", token: body.token, test, bereiche, ...(body.feedback === true && { erlaubnis: ERLAUBNIS }) });
   if (notion === "invalid") return res.status(403).json({ error: UNGUELTIG });
 
   const mailSent = await mailAnsBuero(officeMail(paar, bereiche, notion, test ? "[TEST] " : ""));

@@ -35,7 +35,8 @@
       extras: Array.prototype.filter.call(form.elements.extras, function (el) { return el.checked; }).map(function (el) { return el.value; }),
       summe: value("summe"),
       sonstiges: value("sonstiges"),
-      datenschutz: form.elements.datenschutz.checked
+      datenschutz: form.elements.datenschutz.checked,
+      feedback: form.elements.feedback.checked
     };
   }
 

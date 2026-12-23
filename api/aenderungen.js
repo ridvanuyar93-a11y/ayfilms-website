@@ -1,5 +1,6 @@
 const { germanDate } = require("../lib/booking");
 const { linkLesen, abgelaufen, WERKE, wuenscheLesen } = require("../lib/aenderungen");
+const { ERLAUBNIS } = require("../lib/feedback");
 const { UNGUELTIG, escapeHtml, toNotion, mailAnsBuero } = require("../lib/buero");
 
 const NOTION_NOTE = {
@@ -47,7 +48,7 @@ module.exports = async function handler(req, res) {
   const wuensche = wuenscheLesen(body.wuensche);
   if (!wuensche.length) return res.status(400).json({ error: "Bitte beschreibt mindestens einen Wunsch." });
 
-  const notion = await toNotion({ art: "aenderung", token: body.token, test, wuensche });
+  const notion = await toNotion({ art: "aenderung", token: body.token, test, wuensche, ...(body.feedback === true && { erlaubnis: ERLAUBNIS }) });
   if (notion === "invalid") return res.status(403).json({ error: UNGUELTIG });
 
   const mailSent = await mailAnsBuero(officeMail(paar, wuensche, notion, test ? "[TEST] " : ""));

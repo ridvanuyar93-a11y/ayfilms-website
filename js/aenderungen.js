@@ -135,7 +135,7 @@
     fetch("/api/aenderungen", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: token, wuensche: wuensche })
+      body: JSON.stringify({ token: token, wuensche: wuensche, feedback: el("w-feedback").checked })
     })
       .then(function (res) { return res.json(); })
       .then(function (answer) {
