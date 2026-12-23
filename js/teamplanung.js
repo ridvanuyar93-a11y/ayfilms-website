@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // Dieselben Kürzel wie "ridvan" und TEAM_LEITER im Google-Skript, Datei Teamplanung
+  // Dieselben Kürzel wie TEAM_LEITER im Google-Skript, Datei Teamplanung
   var NAMEN = { ridvan: "Ridvan", can: "Can", fevzi: "Fevzi", furkan: "Furkan" };
   var TEXT = { ja: "kann", nein: "kann nicht", eingeteilt: "eingeteilt", angefragt: "angefragt" };
   var MERKER = "ayfilms-team-name";
@@ -63,7 +63,7 @@
       z.appendChild(gruppe);
     }
     var andere = Object.keys(NAMEN).filter(function (k) { return k !== ich && t.stand[k]; })
-      .map(function (k) { return NAMEN[k] + " " + (k === "ridvan" && t.stand[k] === "ja" ? "dabei" : TEXT[t.stand[k]]); }).join(", ");
+      .map(function (k) { return NAMEN[k] + " " + TEXT[t.stand[k]]; }).join(", ");
     if (andere) z.appendChild(neu("span", "team-andere", andere));
     return z;
   }
@@ -86,12 +86,12 @@
     fuellen(el("teamMonate"), monate.map(function (m, i) {
       var n = offen(m), anzahl = imMonat(m).length;
       var b = knopf(datum(m + "-01", { month: "long" }) + (i && m.slice(0, 4) !== monate[i - 1].slice(0, 4) ? " " + m.slice(0, 4) : ""), "monat-" + m, m === monat, function () { monat = m; zeichnen(); });
-      b.appendChild(neu("small", "", !ich ? anzahl + (anzahl === 1 ? " Tag" : " Tage") : ich === "ridvan" ? anzahl + (anzahl === 1 ? " Tag" : " Tage") : n ? n + " offen" : "fertig"));
+      b.appendChild(neu("small", "", !ich ? anzahl + (anzahl === 1 ? " Tag" : " Tage") : n ? n + " offen" : "fertig"));
       return b;
     }));
     el("teamMonat").textContent = datum(monat + "-01", { month: "long", year: "numeric" });
     var fehlt = offen(monat);
-    el("teamStand").textContent = !ich ? "" : ich === "ridvan" ? "Ein Auftrag je Tag ist für dich vorgemerkt. Tippe auf „Kann nicht“, wenn ihn jemand anders machen soll." : fehlt ? NAMEN[ich] + ", hier " + (fehlt === 1 ? "fehlt noch 1 Tag" : "fehlen noch " + fehlt + " Tage") : NAMEN[ich] + ", dieser Monat ist fertig";
+    el("teamStand").textContent = !ich ? "" : fehlt ? NAMEN[ich] + ", hier " + (fehlt === 1 ? "fehlt noch 1 Tag" : "fehlen noch " + fehlt + " Tage") : NAMEN[ich] + ", dieser Monat ist fertig";
     fuellen(el("teamTage"), imMonat(monat).map(zeile));
     if (fokus && el(fokus)) el(fokus).focus({ preventScroll: true });
   }
@@ -133,7 +133,6 @@
     }
     if (laeuft[tag]) return;
     var t = tage.filter(function (x) { return x.tag === tag; })[0], wer = ich, vorher = t.stand[wer];
-    if (vorher === wahl && wer === "ridvan") return; // Ridvan ist immer entweder dabei oder nicht
     if (vorher === wahl) wahl = ""; // noch einmal tippen nimmt die Antwort zurück
     t.stand[wer] = wahl;
     laeuft[tag] = true;
