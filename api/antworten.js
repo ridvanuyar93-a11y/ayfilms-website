@@ -60,8 +60,9 @@ module.exports = async function handler(req, res) {
     schritt = "Lesen";
     const ergebnis = await gesendeteLesen(client, adressen, tage);
     schritt = "Bericht senden";
-    await berichtSenden(bericht(ergebnis, tage));
-    return res.status(200).json({ ok: true });
+    // Ohne Treffer keine Mail, sonst käme jede Nacht eine leere
+    if (ergebnis.funde.length) await berichtSenden(bericht(ergebnis, tage));
+    return res.status(200).json({ ok: true, gefunden: ergebnis.funde.length });
   } catch (err) {
     console.error(`Abgleich fehlgeschlagen (${schritt}):`, err.message);
     return res.status(502).json({ error: `Fehlgeschlagen: ${schritt}` });

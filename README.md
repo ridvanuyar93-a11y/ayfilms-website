@@ -93,7 +93,8 @@ Einen Testlink mit einem erfundenen Paar schickt die Funktion `nachrichtenBeispi
 
 Liest im Postfach info@ayfilms.de (netcup) nur die Ordner für Gesendetes, schreibgeschützt, und lädt nur Mails an
 die übergebenen Adressen von Paaren. Der Fund geht als E-Mail ausschließlich an `GMAIL_USER`, die Schnittstelle
-selbst gibt nie Inhalte zurück. Aufgerufen wird sie alle paar Tage von Claude, um Absagen in Notion einzutragen.
+selbst gibt nur die Anzahl zurück, nie Inhalte. Ohne Fund gibt es keine E-Mail. Aufgerufen wird sie jede Nacht von
+Claude, um Absagen in Notion einzutragen.
 
 Bei Vercel nötig: `INFO_MAIL_PASSWORD` = Passwort des Postfachs info@ayfilms.de (nur Production). Zum Abschalten
 die Variable löschen und neu bereitstellen. Der Schlüssel zum Aufrufen steht nicht im Code, dort liegt nur seine
