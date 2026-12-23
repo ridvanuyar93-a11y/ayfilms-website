@@ -122,9 +122,14 @@ macht `teamLinkErneuern` im Skript, der alte gilt dann nicht mehr. Testversionen
 
 Mit der Liefernachricht bekommt jedes Paar einen Link `aenderungen.html#...`, aufgebaut und geprüft wie beim Fragebogen
 (Abschnitt 6). Die Wünsche gehen über `api/aenderungen.js` an das Google-Skript (Datei `Aenderungen`). Dort entsteht je Film
-oder Galerie eine Aufgabe in der Notion-Liste "Aufgaben" (Typ "Änderung", Zuständig Ridvan). Zusätzlich geht eine
+oder Galerie eine Aufgabe in der Notion-Liste "Aufgaben" (Typ "Änderung"; Fotogalerie und Album gehen an Alanur, alles andere an Ridvan; zu sehen auf der Notion-Seite "Reklamationen"). Zusätzlich geht eine
 E-Mail ans Büro. Im Link steht auch die Frist (4 Wochen ab der Liefernachricht, `AENDERUNG_TAGE` im Google-Skript). Danach
 nimmt die Seite nichts mehr an und verweist auf info@ayfilms.de. Die Seite gibt nie gespeicherte Wünsche aus. Der Entwurf liegt bis zum Absenden nur im Browser.
+
+Für Kunden, die direkt schreiben, gibt es einen allgemeinen Link `aenderungen.html#offen.<Unterschrift>`, für alle gleich und
+ohne Frist. Namen und Datum trägt der Kunde selbst ein, das Skript sucht dazu das Projekt. Der Link steht oben auf der
+Notion-Seite "Reklamationen" (`aenderungOffenLink` zeigt ihn, `aenderungOffenErneuern` macht den alten ungültig).
+
 Die Auswahl (Highlightfilm, Hochzeitsfilm ...) steht in `lib/aenderungen.js` und in `js/aenderungen.js`.
 
 ## 11. Feedback (feedback.html)

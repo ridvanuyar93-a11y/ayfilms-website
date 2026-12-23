@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const nodemailer = require("nodemailer");
-const { linkLesen, abgelaufen, WERKE, HOECHSTENS, wuenscheLesen } = require("../lib/aenderungen");
+const { linkLesen, istOffen, abgelaufen, WERKE, HOECHSTENS, wuenscheLesen } = require("../lib/aenderungen");
 
 // Erfundene Daten
 const LINK = `${"0123456789abcdef".repeat(2)}.${Buffer.from("Mira & Çağla|2020-06-12").toString("base64url")}.${"x".repeat(43)}`;
@@ -37,7 +37,7 @@ test("Seite und Prüfung kennen dieselbe Auswahl", () => {
   assert.equal(Number(/var HOECHSTENS = (\d+)/.exec(js)[1]), HOECHSTENS);
 });
 
-async function submit({ wuensche = WUENSCHE, env = "production", google = { ok: true }, mailFails = false, token = LINK } = {}) {
+async function submit({ wuensche = WUENSCHE, env = "production", google = { ok: true }, mailFails = false, token = LINK, mehr = {} } = {}) {
   const old = { fetch: globalThis.fetch, transport: nodemailer.createTransport, error: console.error, env: { ...process.env } };
   const out = { mails: [], calls: [] };
   Object.assign(process.env, { VERCEL_ENV: env, GMAIL_USER: "kopie@example.com", GMAIL_APP_PASSWORD: "x" });
@@ -50,7 +50,7 @@ async function submit({ wuensche = WUENSCHE, env = "production", google = { ok: 
   nodemailer.createTransport = () => ({ sendMail: async (m) => { if (mailFails) throw new Error("Mail"); out.mails.push(m); } });
   const res = { setHeader() {}, status(c) { out.status = c; return this; }, json(j) { out.json = j; return this; } };
   try {
-    await require("../api/aenderungen")({ method: "POST", body: { token, wuensche } }, res);
+    await require("../api/aenderungen")({ method: "POST", body: { token, wuensche, ...mehr } }, res);
   } finally {
     globalThis.fetch = old.fetch; nodemailer.createTransport = old.transport; console.error = old.error; process.env = old.env;
   }
@@ -65,6 +65,22 @@ test("Absenden nach der Hochzeit: Notion und eine E-Mail nur ans Büro", async (
   assert.deepEqual(r.mails[0].to, ["info@ayfilms.de", "kopie@example.com"]);
   assert.equal(r.mails[0].subject, "Änderungswünsche – 12.06.2020 – Mira & Çağla");
   assert.match(r.mails[0].text, /Highlightfilm\n- 03:25: Oma/);
+});
+
+test("Allgemeiner Link: Namen und Datum kommen vom Kunden", async () => {
+  const token = "offen." + "a".repeat(22);
+  assert.deepEqual([token, token + "a", "offen.", LINK, null].map(istOffen), [true, false, false, false, false]);
+  for (const mehr of [{}, { namen: "Mira" }, { namen: " ", datum: "2026-09-19" }, { namen: "Mira", datum: "2026-02-30" }]) {
+    const r = await submit({ token, mehr });
+    assert.deepEqual([r.status, r.calls.length, r.mails.length], [400, 0, 0]);
+  }
+  const r = await submit({ token, mehr: { namen: "Mira <b> & Kaan", datum: "2026-09-19" } });
+  assert.equal(r.status, 200);
+  assert.deepEqual([r.calls[0].namen, r.calls[0].datum], ["Mira b & Kaan", "2026-09-19"]);
+  assert.match(r.mails[0].text, /allgemeinen Link/);
+  const fremd = await submit({ token, mehr: { namen: "Mira", datum: "2026-09-19" }, google: { ok: false, error: "Link ungültig" } });
+  assert.deepEqual([fremd.status, fremd.mails.length], [403, 0]);
+  assert.equal((await submit({ mehr: { namen: "Fremd", datum: "2026-01-01" } })).calls[0].namen, undefined);
 });
 
 test("Kaputter oder fremder Link, leer: keine E-Mail", async () => {

@@ -7,14 +7,16 @@
   var button = el("wunschSubmit");
   var statusEl = el("wunschStatus");
   var FALLBACK = "Das Absenden hat nicht geklappt. Eure Wünsche stehen noch hier. Versucht es bitte noch einmal oder schreibt uns an info@ayfilms.de.";
-  var WERKE = ["Highlightfilm", "Hochzeitsfilm", "Fotogalerie", "Etwas anderes"]; // wie in lib/aenderungen.js
+  var WERKE = ["Highlightfilm", "Hochzeitsfilm", "Fotogalerie", "Album", "Etwas anderes"]; // wie in lib/aenderungen.js
   var HOECHSTENS = 40;
   var STELLE = {
     Fotogalerie: ["Welches Foto?", "Nummer oder kurze Beschreibung"],
-    "Etwas anderes": ["Was meint ihr?", "Zum Beispiel Teaser oder Album"]
+    Album: ["Welche Seite?", "Seitenzahl oder kurze Beschreibung"],
+    "Etwas anderes": ["Was meint ihr?", "Zum Beispiel der Teaser"]
   };
   var token = "";
   var frist = ""; // letzter Tag, z. B. "2027-01-20", leer bei den ersten Links
+  var offen = false; // allgemeiner Link: Das Paar trägt Namen und Datum selbst ein
   var wuensche = [];
 
   function deutsch(tag) { return tag.split("-").reverse().join("."); }
@@ -24,6 +26,8 @@
   function readLink() {
     token = location.hash.slice(1);
     frist = "";
+    offen = /^offen\.[\w-]{22}$/.test(token);
+    if (offen) return "";
     try {
       var bytes = Uint8Array.from(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), function (c) { return c.charCodeAt(0); });
       var parts = /^(.+?)\|(\d{4}-\d{2}-\d{2})(?:\|(\d{4}-\d{2}-\d{2}))?$/.exec(new TextDecoder().decode(bytes));
@@ -97,10 +101,13 @@
     var couple = readLink();
     el("wunschPaar").textContent = couple;
     statusEl.textContent = "";
-    if (couple) { load(); draw(); }
+    el("wunschPaar").hidden = offen;
+    el("wunschWer").hidden = !offen;
+    el("wunschErlaubnis").hidden = offen; // Die Erlaubnis gehört zu einem Projekt, das hier noch nicht feststeht
+    if (couple || offen) { load(); draw(); }
     el("wunschFrist").textContent = frist ? ", spätestens bis zum " + deutsch(frist) : "";
     el("wunschVorbeiTag").textContent = frist ? deutsch(frist) : "";
-    show(!couple ? "wunschInvalid" : vorbei() ? "wunschVorbei" : "wunschView");
+    show(!couple && !offen ? "wunschInvalid" : vorbei() ? "wunschVorbei" : "wunschView");
   }
 
   function setBusy(busy) {
@@ -127,6 +134,12 @@
       liste.children[i].querySelector(".field-error").textContent = f;
       if (f && erster < 0) erster = i;
     });
+    if (offen) {
+      var namen = el("w-namen"), datum = el("w-datum");
+      el("e-namen").textContent = namen.value.trim() ? "" : "Tragt bitte eure Vornamen ein.";
+      el("e-datum").textContent = datum.value ? "" : "Tragt bitte das Datum ein.";
+      if (!namen.value.trim() || !datum.value) { (namen.value.trim() ? datum : namen).focus(); return; }
+    }
     if (erster >= 0) {
       (wuensche[erster].werk ? el("text" + erster) : form.querySelector('[name="werk' + erster + '"]')).focus();
       return;
@@ -135,7 +148,7 @@
     fetch("/api/aenderungen", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: token, wuensche: wuensche, feedback: el("w-feedback").checked })
+      body: JSON.stringify({ token: token, wuensche: wuensche, namen: offen ? el("w-namen").value : "", datum: offen ? el("w-datum").value : "", feedback: !offen && el("w-feedback").checked })
     })
       .then(function (res) { return res.json(); })
       .then(function (answer) {
