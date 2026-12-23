@@ -71,13 +71,14 @@ function coupleMail(b, prefix) {
   const list = rows(b, germanDate);
   const hello = `Hallo ${b.braut} & ${b.braeutigam},`;
   const intro = "vielen Dank für eure Buchung bei ayfilms. Eure Angaben sind bei uns angekommen. Bitte schaut kurz, ob alles stimmt:";
-  const outro = `Stimmt etwas nicht oder habt ihr Fragen? Dann antwortet einfach auf diese E-Mail. Wir freuen uns auf euch!`;
+  const outro = `Stimmt etwas nicht oder habt ihr Fragen? Dann antwortet einfach auf diese E-Mail.`;
+  const joy = "Wir freuen uns schon sehr darauf, euch an eurem besonderen Tag zu begleiten!";
   return {
     to: [b.email, b.email2].filter((v, i, a) => v && a.indexOf(v) === i),
     replyTo: OFFICE,
     subject: `${prefix}Eure Buchung bei ayfilms – ${germanDate(b.datum)}`,
-    text: [hello, "", intro, "", ...list.map(([k, v]) => `${k}: ${v}`), "", outro, "", "Liebe Grüße", "ayfilms"].join("\n"),
-    html: shell(`<p style="margin-top:0;">${escapeHtml(hello)}</p><p>${intro}</p>${table(list)}<p>${outro}</p><p style="margin-bottom:0;">Liebe Grüße<br>ayfilms</p>`)
+    text: [hello, "", intro, "", ...list.map(([k, v]) => `${k}: ${v}`), "", outro, "", joy, "", "Liebe Grüße", "Euer AYFILMS Team"].join("\n"),
+    html: shell(`<p style="margin-top:0;">${escapeHtml(hello)}</p><p>${intro}</p>${table(list)}<p>${outro}</p><p>${joy}</p><p style="margin-bottom:0;">Liebe Grüße<br>Euer AYFILMS Team</p>`)
   };
 }
 
