@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
-const { schluesselPasst, adressenLesen, tageLesen, eigenerText, gesendeteLesen, bericht } = require("../lib/antworten");
+const { schluesselPasst, adressenLesen, tageLesen, eigenerText, mailText, gesendeteLesen, bericht } = require("../lib/antworten");
 const handler = require("../api/antworten");
 
 const HASH = createHash("sha256").update("richtig").digest("hex");
@@ -39,6 +39,12 @@ test("Zitat der Anfrage wird abgeschnitten", () => {
     "> Seid ihr frei?",
     "-------- Ursprüngliche Nachricht --------\nSeid ihr frei?"
   ]) assert.equal(eigenerText(`Hallo Mira,\nam 12.06. sind wir leider ausgebucht.\n\n${zitat}`), "Hallo Mira,\nam 12.06. sind wir leider ausgebucht.");
+});
+
+test("Antwort nur im HTML-Teil oder ganz als Zitat markiert", async () => {
+  assert.equal(await mailText({ text: " \n", html: "<div>Leider ausgebucht.</div><blockquote>Seid ihr frei?</blockquote>" }), "Leider ausgebucht.");
+  assert.match(await mailText({ text: "> Leider ausgebucht.\n>> Seid ihr frei?" }), /ganze Mail samt Anfrage\]\nLeider ausgebucht\.\nSeid ihr frei\?$/);
+  assert.equal(await mailText({ text: "", html: false }), "[kein Text]");
 });
 
 test("Antwort unter dem Zitat geht nicht verloren", () => {
