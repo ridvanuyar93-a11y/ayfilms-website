@@ -103,8 +103,9 @@ Prüfsumme (`SCHLUESSEL_HASH`).
 ## 8. Paketseiten
 
 `/pakete`, `/pakete-schweiz` und `/pakete-standesamt` ersetzen die Paketlisten aus Google Drive. Die kurzen Adressen
-stehen in `vercel.json`. Die Seiten sind absichtlich nicht im Menü, für Suchmaschinen gesperrt (noindex) und nicht
-untereinander verlinkt, weil in der Schweiz andere Preise gelten. Preise stehen je Paket zweimal auf der Seite:
+stehen in `vercel.json`. `/pakete` und `/pakete-standesamt` sind über Reiter oben verbunden. Die Schweizer Seite
+ist absichtlich nirgends verlinkt, weil dort andere Preise gelten. Alle drei sind nicht im Menü und für Suchmaschinen
+gesperrt (noindex). Preise stehen je Paket zweimal auf der Seite:
 in der Übersicht unter dem Titelbild und im Paket selbst.
 
 ## Projektstruktur

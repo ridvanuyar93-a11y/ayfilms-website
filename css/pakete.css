@@ -1,5 +1,10 @@
 /* Paketseiten (pakete.html, pakete-schweiz.html, pakete-standesamt.html), ergänzt css/style.css */
 .pakete { --gold-text: #7d5f2a; --soft: #57534a; font-size: 17px; }
+/* Reiter zwischen /pakete und /pakete-standesamt */
+.pk-tabs { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; background: var(--bg); border-bottom: 1px solid var(--line); }
+.pk-tabs a { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 14px; border-bottom: 3px solid transparent; font-size: 16px; font-weight: 400; line-height: 1.25; text-align: center; color: var(--soft); }
+.pk-tabs a[aria-current] { border-bottom-color: var(--gold); color: var(--ink); font-weight: 500; }
+.pk-tabs ~ main .pk-card { scroll-margin-top: 74px; }
 /* Titelbild immer ganz zeigen (Hochformat 2:3): nichts abschneiden, kein Text darüber */
 .pk-hero { display: flex; flex-direction: column; background: #1d1c19; color: var(--on-dark); text-align: center; }
 .pk-logo { order: -1; padding: 14px 0 14px .34em; font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: .34em; }
@@ -57,3 +62,5 @@
   .pk-two { max-width: 860px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* overflow-x: hidden aus style.css würde die festen Reiter lösen */
+html, body.pakete { overflow-x: clip; }
