@@ -118,6 +118,9 @@ Rechnen und Speichern macht das Google-Skript "AYFILMS Notion-Automationen" (Dat
 reicht nur weiter. Neue Teamleiter in `TEAM_LEITER` (Skript) und `NAMEN` (`js/teamplanung.js`) eintragen. Einen neuen Link
 macht `teamLinkErneuern` im Skript, der alte gilt dann nicht mehr. Testversionen speichern nichts.
 
+Die Tabelle unten zeigt je Monat, wer in Notion schon als Teamleiter eingetragen ist (`geplant`) und wie viele Aufträge noch
+keinen haben (`offen`). Beides liefert das Google-Skript.
+
 ## 10. Änderungswünsche (aenderungen.html)
 
 Mit der Liefernachricht bekommt jedes Paar einen Link `aenderungen.html#...`, aufgebaut und geprüft wie beim Fragebogen

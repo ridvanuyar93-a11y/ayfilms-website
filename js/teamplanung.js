@@ -8,11 +8,12 @@
   var FALLBACK = "Keine Verbindung. Prüfe dein Internet und versuch es noch einmal.";
 
   var el = function (id) { return document.getElementById(id); };
-  var tage = [], ich = "", monat = "", laeuft = {}, kette = Promise.resolve();
+  var tage = [], ich = "", monat = "", planMonat = "", laeuft = {}, kette = Promise.resolve();
 
   try { ich = NAMEN[localStorage.getItem(MERKER)] ? localStorage.getItem(MERKER) : ""; } catch (e) { /* ohne Speicher wählt man den Namen jedes Mal */ }
 
   function datum(tag, optionen) { return new Date(tag + "T12:00:00").toLocaleDateString("de-DE", optionen); }
+  function kurz(tag) { return datum(tag, { weekday: "short" }).replace(".", "") + " " + datum(tag, { day: "numeric" }) + "."; }
   function drin(t) { return Object.keys(t.stand).filter(function (k) { return ["ja", "eingeteilt", "angefragt"].indexOf(t.stand[k]) >= 0; }); }
   function frei(t) { return Math.max(0, t.plaetze - drin(t).length); }
   function voll(t) { return !frei(t) && (!ich || drin(t).indexOf(ich) < 0); }
@@ -45,7 +46,7 @@
   function zeile(t) {
     var z = neu("div", "team-tag"), n = frei(t);
     z.setAttribute("aria-busy", String(!!laeuft[t.tag]));
-    z.appendChild(neu("b", "", datum(t.tag, { weekday: "short" }).replace(".", "") + " " + datum(t.tag, { day: "numeric" }) + "."));
+    z.appendChild(neu("b", "", kurz(t.tag)));
     var zahl = neu("span", "team-zahl", t.auftraege + (t.auftraege === 1 ? " Auftrag" : " Aufträge"));
     zahl.appendChild(neu("small", "", n ? n + (n === 1 ? " Platz frei" : " Plätze frei") : "alle Plätze weg"));
     z.appendChild(zahl);
@@ -68,6 +69,41 @@
     return z;
   }
 
+  // Wer in Notion schon als Teamleiter eingetragen ist, unabhängig von den Antworten oben
+  function uebersicht(monate) {
+    if (monate.indexOf(planMonat) < 0) planMonat = monat;
+    var i = monate.indexOf(planMonat), kopf = neu("tr"), koepfe = neu("thead"), zeilen = neu("tbody");
+    el("teamPlanMonat").textContent = datum(planMonat + "-01", { month: "long", year: "numeric" });
+    [["teamZurueck", monate[i - 1]], ["teamWeiter", monate[i + 1]]].forEach(function (k) {
+      el(k[0]).disabled = !k[1];
+      el(k[0]).onclick = function () { planMonat = k[1]; uebersicht(monate); };
+    });
+    ["Tag"].concat(Object.keys(NAMEN).map(function (k) { return NAMEN[k]; }), "Offen").forEach(function (text) {
+      var th = neu("th", "", text);
+      th.scope = "col";
+      kopf.appendChild(th);
+    });
+    koepfe.appendChild(kopf);
+    imMonat(planMonat).forEach(function (t) {
+      var z = neu("tr"), tag = neu("th", "", kurz(t.tag));
+      tag.scope = "row";
+      z.appendChild(tag);
+      Object.keys(NAMEN).forEach(function (k) {
+        var stand = t.geplant[k], zelle = neu("td"), zeichen;
+        if (stand) {
+          zeichen = neu("span", stand === "eingeteilt" ? "team-ist" : "team-frage", stand === "eingeteilt" ? "✓" : "?");
+          zeichen.setAttribute("role", "img");
+          zeichen.setAttribute("aria-label", TEXT[stand]);
+          zelle.appendChild(zeichen);
+        }
+        z.appendChild(zelle);
+      });
+      z.appendChild(neu("td", "team-offen", t.offen ? String(t.offen) : ""));
+      zeilen.appendChild(z);
+    });
+    fuellen(el("teamTabelle"), [koepfe, zeilen]);
+  }
+
   function zeichnen() {
     var fokus = document.activeElement && document.activeElement.id;
     var monate = tage.map(function (t) { return t.tag.slice(0, 7); }).filter(function (m, i, a) { return a.indexOf(m) === i; });
@@ -85,7 +121,7 @@
     }));
     fuellen(el("teamMonate"), monate.map(function (m, i) {
       var n = offen(m), anzahl = imMonat(m).length;
-      var b = knopf(datum(m + "-01", { month: "long" }) + (i && m.slice(0, 4) !== monate[i - 1].slice(0, 4) ? " " + m.slice(0, 4) : ""), "monat-" + m, m === monat, function () { monat = m; zeichnen(); });
+      var b = knopf(datum(m + "-01", { month: "long" }) + (i && m.slice(0, 4) !== monate[i - 1].slice(0, 4) ? " " + m.slice(0, 4) : ""), "monat-" + m, m === monat, function () { monat = planMonat = m; zeichnen(); });
       b.appendChild(neu("small", "", !ich ? anzahl + (anzahl === 1 ? " Tag" : " Tage") : n ? n + " offen" : "fertig"));
       return b;
     }));
@@ -93,6 +129,7 @@
     var fehlt = offen(monat);
     el("teamStand").textContent = !ich ? "" : fehlt ? NAMEN[ich] + ", hier " + (fehlt === 1 ? "fehlt noch 1 Tag" : "fehlen noch " + fehlt + " Tage") : NAMEN[ich] + ", dieser Monat ist fertig";
     fuellen(el("teamTage"), imMonat(monat).map(zeile));
+    uebersicht(monate);
     if (fokus && el(fokus)) el(fokus).focus({ preventScroll: true });
   }
 

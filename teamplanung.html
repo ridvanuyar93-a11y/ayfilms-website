@@ -26,6 +26,17 @@
     <h2 id="teamMonat"></h2>
     <p class="team-stand" id="teamStand" role="status"></p>
     <div id="teamTage"></div>
+
+    <section class="team-plan" aria-labelledby="teamPlanTitel">
+      <h2 id="teamPlanTitel">Wer ist eingeplant?</h2>
+      <div class="team-blaettern">
+        <button type="button" id="teamZurueck" aria-label="Voriger Monat">‹</button>
+        <b id="teamPlanMonat" aria-live="polite"></b>
+        <button type="button" id="teamWeiter" aria-label="Nächster Monat">›</button>
+      </div>
+      <table id="teamTabelle" aria-labelledby="teamPlanTitel teamPlanMonat"></table>
+      <p class="team-legende"><span class="team-ist">✓</span> eingeteilt &nbsp; <span class="team-frage">?</span> angefragt, Zusage fehlt noch<br>Offen: Aufträge ohne Teamleiter</p>
+    </section>
   </div>
 </main>
 
