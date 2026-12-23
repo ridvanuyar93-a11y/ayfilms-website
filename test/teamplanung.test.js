@@ -1,0 +1,62 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const handler = require("../api/teamplanung");
+
+// Erfundene Daten
+const TOKEN = "x".repeat(43);
+const TAGE = [{ tag: "2098-03-13", auftraege: 3, plaetze: 2, stand: { can: "ja", fevzi: "", furkan: "" } }];
+
+async function ruf(body, { google = { ok: true, tage: TAGE }, env = "production", method = "POST" } = {}) {
+  const calls = [], alt = { fetch: globalThis.fetch, env: process.env.VERCEL_ENV, error: console.error };
+  process.env.VERCEL_ENV = env;
+  console.error = () => {};
+  globalThis.fetch = async (_, o) => {
+    calls.push(JSON.parse(o.body));
+    if (google === "timeout") throw new Error("timeout");
+    return new Response(typeof google === "string" ? google : JSON.stringify(google));
+  };
+  const res = { setHeader() {}, status(s) { this.code = s; return this; }, json(j) { this.body = j; return this; } };
+  try { await handler({ method, body }, res); } finally {
+    globalThis.fetch = alt.fetch; console.error = alt.error;
+    if (alt.env === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = alt.env;
+  }
+  return { code: res.code, body: res.body, calls };
+}
+
+test("Lesen und Antworten werden weitergereicht, nur bekannte Felder", async () => {
+  const a = await ruf({ token: TOKEN, aktion: "lesen", fremd: 1 });
+  assert.deepEqual([a.code, a.body, a.calls], [200, { ok: true, tage: TAGE }, [{ art: "team", token: TOKEN, aktion: "lesen", test: false }]]);
+  const b = await ruf({ token: TOKEN, aktion: "antwort", wer: "can", tag: "2098-03-13", wahl: "ja", art: "ablauf", test: false }, { env: "preview" });
+  assert.deepEqual(b.calls, [{ art: "team", token: TOKEN, aktion: "antwort", wer: "can", tag: "2098-03-13", wahl: "ja", test: true }]);
+});
+
+test("Ungültiges erreicht das Google-Skript nicht", async () => {
+  const gut = { token: TOKEN, aktion: "antwort", wer: "can", tag: "2098-03-13", wahl: "ja" };
+  for (const body of [null, "kaputt", {}, { token: "kurz" }, { ...gut, wahl: "x" }, { ...gut, wahl: undefined }, { ...gut, tag: "morgen" }, { ...gut, wer: "<b>" }, { ...gut, wer: undefined }]) {
+    const a = await ruf(body);
+    assert.equal(a.code, 403);
+    assert.equal(a.calls.length, 0);
+  }
+  assert.equal((await ruf({}, { method: "GET" })).code, 405);
+});
+
+test("Fehler des Skripts werden verständlich, der neue Stand kommt mit", async () => {
+  const voll = await ruf({ token: TOKEN }, { google: { ok: false, error: "voll", tage: TAGE } });
+  assert.equal(voll.code, 409);
+  assert.match(voll.body.error, /voll/);
+  assert.deepEqual(voll.body.tage, TAGE);
+  assert.equal((await ruf({ token: TOKEN }, { google: { ok: false, error: "Link ungültig" } })).code, 403);
+  for (const google of ["timeout", "<html>", { ok: false, error: "Notion 500: geheim" }]) {
+    const a = await ruf({ token: TOKEN }, { google });
+    assert.equal(a.code, 502);
+    assert(!/geheim/.test(a.body.error));
+  }
+});
+
+test("Seite und Skript kennen dieselben IDs", () => {
+  const lies = (n) => fs.readFileSync(path.join(__dirname, "..", n), "utf8");
+  const html = lies("teamplanung.html");
+  for (const [, id] of lies("js/teamplanung.js").matchAll(/el\("([\w]+)"\)/g)) assert(html.includes(`id="${id}"`), id);
+});

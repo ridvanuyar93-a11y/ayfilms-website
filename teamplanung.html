@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Teamplanung — ayfilms</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/buchung.css">
+<link rel="stylesheet" href="css/teamplanung.css">
+</head>
+<body class="booking team">
+<header class="booking-head"><a href="index.html">AYFILMS</a></header>
+
+<main class="booking-main">
+  <h1>Wann habt ihr Zeit?</h1>
+  <p class="team-intro">Wähle deinen Namen und tippe an, an welchen Tagen du kannst. Sind alle Plätze vergeben, ist der Tag voll.</p>
+  <p class="team-meldung" id="teamMeldung" role="status">Wird geladen …</p>
+  <button type="button" class="btn btn-gold" id="teamNochmal" hidden>Noch einmal laden</button>
+
+  <div id="teamPlan" hidden>
+    <div class="team-wahl" id="teamNamen" role="group" aria-label="Dein Name"></div>
+    <div class="team-wahl team-monate" id="teamMonate" role="group" aria-label="Monat"></div>
+    <h2 id="teamMonat"></h2>
+    <p class="team-stand" id="teamStand" role="status"></p>
+    <div id="teamTage"></div>
+  </div>
+</main>
+
+<footer class="booking-foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script src="js/teamplanung.js"></script>
+</body>
+</html>

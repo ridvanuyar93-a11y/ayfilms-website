@@ -108,6 +108,16 @@ ist absichtlich nirgends verlinkt, weil dort andere Preise gelten. Alle drei sin
 gesperrt (noindex). Preise stehen je Paket zweimal auf der Seite:
 in der Übersicht unter dem Titelbild und im Paket selbst.
 
+## 9. Teamplanung (teamplanung.html)
+
+Ein gemeinsamer Link für die Teamleiter: `teamplanung.html#<Unterschrift>`. Jeder wählt seinen Namen und tippt je Tag
+auf "Kann" oder "Kann nicht". Die Seite zeigt nur Datum, Zahl der Aufträge und freie Plätze, keine Kundendaten. Ein Auftrag
+je Tag gehört Ridvan und zählt nicht als Platz, außer in Notion ist "Mein Auftrag frei" angehakt.
+
+Rechnen und Speichern macht das Google-Skript "AYFILMS Notion-Automationen" (Datei `Teamplanung`), `api/teamplanung.js`
+reicht nur weiter. Neue Teamleiter in `TEAM_LEITER` (Skript) und `NAMEN` (`js/teamplanung.js`) eintragen. Einen neuen Link
+macht `teamLinkErneuern` im Skript, der alte gilt dann nicht mehr. Testversionen speichern nichts.
+
 ## Projektstruktur
 
 ```
