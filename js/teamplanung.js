@@ -74,7 +74,6 @@
     if (monate.indexOf(monat) < 0) monat = monate[0] || "";
     el("teamPlan").hidden = !monate.length;
     if (!monate.length) return;
-    var mehrereJahre = monate[0].slice(0, 4) !== monate[monate.length - 1].slice(0, 4);
 
     fuellen(el("teamNamen"), Object.keys(NAMEN).map(function (k) {
       return knopf(NAMEN[k], "name-" + k, ich === k, function () {
@@ -84,9 +83,9 @@
         zeichnen();
       });
     }));
-    fuellen(el("teamMonate"), monate.map(function (m) {
+    fuellen(el("teamMonate"), monate.map(function (m, i) {
       var n = offen(m), anzahl = imMonat(m).length;
-      var b = knopf(datum(m + "-01", { month: "long" }) + (mehrereJahre && m.slice(5) === "01" ? " " + m.slice(0, 4) : ""), "monat-" + m, m === monat, function () { monat = m; zeichnen(); });
+      var b = knopf(datum(m + "-01", { month: "long" }) + (i && m.slice(0, 4) !== monate[i - 1].slice(0, 4) ? " " + m.slice(0, 4) : ""), "monat-" + m, m === monat, function () { monat = m; zeichnen(); });
       b.appendChild(neu("small", "", !ich ? anzahl + (anzahl === 1 ? " Tag" : " Tage") : ich === "ridvan" ? anzahl + (anzahl === 1 ? " Tag" : " Tage") : n ? n + " offen" : "fertig"));
       return b;
     }));
