@@ -27,7 +27,7 @@ test("Schlüssel, Adressen und Tage", () => {
   for (const falsch of ["falsch", "", undefined, HASH]) assert.equal(schluesselPasst(falsch, HASH), false);
   assert.deepEqual(adressenLesen([" Mira@Example.com", "mira@example.com", "kaputt", null, "a@b.de\r\nX: 1"]), ["mira@example.com"]);
   assert.deepEqual(adressenLesen("mira@example.com"), []);
-  assert.deepEqual([tageLesen(4), tageLesen(99), tageLesen(0), tageLesen("x")], [4, 14, 5, 5]);
+  assert.deepEqual([tageLesen(4), tageLesen(99), tageLesen(0), tageLesen("x")], [4, 60, 5, 5]);
 });
 
 test("Zitat der Anfrage wird abgeschnitten", () => {
