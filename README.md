@@ -111,8 +111,8 @@ in der Übersicht unter dem Titelbild und im Paket selbst.
 ## 9. Teamplanung (teamplanung.html)
 
 Ein gemeinsamer Link für Ridvan und die Teamleiter: `teamplanung.html#<Unterschrift>`. Jeder wählt seinen Namen und tippt je Tag
-auf "Kann" oder "Kann nicht". Die Seite zeigt nur Datum, Zahl der Aufträge und freie Plätze, keine Kundendaten. Es gibt
-so viele Plätze wie Aufträge. Wer zuerst tippt, hat den Platz, für niemanden ist einer vorgemerkt.
+auf "Kann" oder "Kann nicht". Die Seite zeigt nur Datum, Zahl der Aufträge und wer eingeplant ist, keine Kundendaten.
+Jeder kann an jedem Tag "Kann" wählen, auch wenn schon alles vergeben ist. Wer den Auftrag bekommt, entscheidet Ridvan.
 
 Rechnen und Speichern macht das Google-Skript "AYFILMS Notion-Automationen" (Datei `Teamplanung`), `api/teamplanung.js`
 reicht nur weiter. Neue Teamleiter in `TEAM_LEITER` (Skript) und `NAMEN` (`js/teamplanung.js`) eintragen. Einen neuen Link

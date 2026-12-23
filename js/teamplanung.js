@@ -14,11 +14,9 @@
 
   function datum(tag, optionen) { return new Date(tag + "T12:00:00").toLocaleDateString("de-DE", optionen); }
   function kurz(tag) { return datum(tag, { weekday: "short" }).replace(".", "") + " " + datum(tag, { day: "numeric" }) + "."; }
-  function drin(t) { return Object.keys(t.stand).filter(function (k) { return ["ja", "eingeteilt", "angefragt"].indexOf(t.stand[k]) >= 0; }); }
-  function frei(t) { return Math.max(0, t.plaetze - drin(t).length); }
-  function voll(t) { return !frei(t) && (!ich || drin(t).indexOf(ich) < 0); }
   function imMonat(m) { return tage.filter(function (t) { return t.tag.slice(0, 7) === m; }); }
-  function offen(m) { return imMonat(m).filter(function (t) { return (!t.stand[ich] || t.stand[ich] === "angefragt") && !voll(t); }).length; }
+  // Antworten darf man immer, aber wo alles vergeben ist, fehlt keine Antwort mehr
+  function offen(m) { return imMonat(m).filter(function (t) { return t.stand[ich] === "angefragt" || (!t.stand[ich] && t.offen); }).length; }
 
   function neu(tagName, klasse, text) {
     var e = document.createElement(tagName);
@@ -44,14 +42,13 @@
   }
 
   function zeile(t) {
-    var z = neu("div", "team-tag"), n = frei(t);
+    var z = neu("div", "team-tag");
     z.setAttribute("aria-busy", String(!!laeuft[t.tag]));
     z.appendChild(neu("b", "", kurz(t.tag)));
     var zahl = neu("span", "team-zahl", t.auftraege + (t.auftraege === 1 ? " Auftrag" : " Aufträge"));
-    zahl.appendChild(neu("small", "", n ? n + (n === 1 ? " Platz frei" : " Plätze frei") : "alle Plätze weg"));
+    zahl.appendChild(neu("small", "", t.offen ? t.offen + " noch frei" : "vergeben"));
     z.appendChild(zahl);
     if (ich && t.stand[ich] === "eingeteilt") z.appendChild(neu("span", "team-fest", "Eingeteilt"));
-    else if (voll(t)) z.appendChild(neu("span", "team-voll", "Voll"));
     else {
       var gruppe = neu("div", "team-knoepfe");
       gruppe.setAttribute("role", "group");

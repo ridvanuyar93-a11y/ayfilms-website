@@ -1,11 +1,10 @@
 // Teamplanung (teamplanung.html): reicht Anfragen an das Google-Skript "AYFILMS Notion-Automationen" weiter, Datei Teamplanung.
-// Das Skript prüft den Link, zählt die Plätze und speichert. Dieselbe Web-App wie in api/ablauf.js, nicht geheim.
+// Das Skript prüft den Link und speichert. Dieselbe Web-App wie in api/ablauf.js, nicht geheim.
 const SKRIPT = "https://script.google.com/macros/s/AKfycbwdyGxEZVcq55Na2ZWPXWip8zyQhb16O3UmILvaBpVfRFxsPxVDmS7NeDs2vx4zftSj/exec";
 const TIMEOUT_MS = 50000;
 
 const FEHLER = {
   "Link ungültig": [403, "Dieser Link gilt nicht mehr. Frag Ridvan nach dem aktuellen Link."],
-  voll: [409, "Da war jemand schneller, der Tag ist jetzt voll."],
   eingeteilt: [409, "Du bist an dem Tag schon eingeteilt. Klappt es nicht, ruf bitte Ridvan an."],
   weg: [409, "Für diesen Tag wird niemand mehr gesucht."],
   "beschäftigt": [503, "Das hat nicht geklappt. Tippe bitte in einer Minute noch einmal."]

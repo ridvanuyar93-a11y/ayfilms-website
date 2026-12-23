@@ -6,7 +6,7 @@ const handler = require("../api/teamplanung");
 
 // Erfundene Daten
 const TOKEN = "x".repeat(43);
-const TAGE = [{ tag: "2098-03-13", auftraege: 3, plaetze: 2, stand: { can: "ja", fevzi: "", furkan: "" } }];
+const TAGE = [{ tag: "2098-03-13", auftraege: 3, stand: { can: "ja", fevzi: "", furkan: "" } }];
 
 async function ruf(body, { google = { ok: true, tage: TAGE }, env = "production", method = "POST" } = {}) {
   const calls = [], alt = { fetch: globalThis.fetch, env: process.env.VERCEL_ENV, error: console.error };
@@ -43,10 +43,10 @@ test("Ungültiges erreicht das Google-Skript nicht", async () => {
 });
 
 test("Fehler des Skripts werden verständlich, der neue Stand kommt mit", async () => {
-  const voll = await ruf({ token: TOKEN }, { google: { ok: false, error: "voll", tage: TAGE } });
-  assert.equal(voll.code, 409);
-  assert.match(voll.body.error, /voll/);
-  assert.deepEqual(voll.body.tage, TAGE);
+  const fest = await ruf({ token: TOKEN }, { google: { ok: false, error: "eingeteilt", tage: TAGE } });
+  assert.equal(fest.code, 409);
+  assert.match(fest.body.error, /schon eingeteilt/);
+  assert.deepEqual(fest.body.tage, TAGE);
   assert.equal((await ruf({ token: TOKEN }, { google: { ok: false, error: "Link ungültig" } })).code, 403);
   for (const google of ["timeout", "<html>", { ok: false, error: "Notion 500: geheim" }]) {
     const a = await ruf({ token: TOKEN }, { google });

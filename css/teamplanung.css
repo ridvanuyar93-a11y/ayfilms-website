@@ -27,7 +27,6 @@
 .team-knoepfe [data-wahl="nein"][aria-pressed="true"] { background: #a63a2b; border-color: #a63a2b; color: #fff; }
 .team-tag[aria-busy="true"] .team-knoepfe { opacity: 0.55; }
 .team-fest { font-weight: 500; color: #1f6b45; }
-.team-voll { font-weight: 500; color: var(--label); }
 .team-plan { margin-top: 56px; }
 .team-blaettern { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
 .team-blaettern b { font-size: 19px; font-weight: 500; }
