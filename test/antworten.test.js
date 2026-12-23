@@ -41,6 +41,13 @@ test("Zitat der Anfrage wird abgeschnitten", () => {
   ]) assert.equal(eigenerText(`Hallo Mira,\nam 12.06. sind wir leider ausgebucht.\n\n${zitat}`), "Hallo Mira,\nam 12.06. sind wir leider ausgebucht.");
 });
 
+test("Antwort unter dem Zitat geht nicht verloren", () => {
+  const text = eigenerText("Am 11.06.2098 schrieb Mira <mira@example.com>:\n> Seid ihr frei?\n\nLeider ausgebucht.");
+  assert.match(text, /Leider ausgebucht\.$/);
+  assert.doesNotMatch(text, /Seid ihr frei/);
+  assert.equal(eigenerText("> Seid ihr frei?"), "");
+});
+
 test("Liest nur Gesendetes, schreibgeschützt, und lädt nur Mails an Paare aus der Liste", async () => {
   const client = postfach({
     INBOX: [mail(1, "mira@example.com", "Posteingang")],
