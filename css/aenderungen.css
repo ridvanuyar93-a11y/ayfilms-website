@@ -1,0 +1,4 @@
+/* Änderungswünsche (aenderungen.html), ergänzt css/buchung.css und css/ablauf.css */
+.wunsch-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.wunsch-weg { min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; font-size: 15px; color: #57534a; text-decoration: underline; cursor: pointer; }
+.wunsch-mehr { width: 100%; min-height: 50px; margin-bottom: 24px; border: 1px solid #8a8374; border-radius: var(--radius); background: none; font: inherit; font-size: 16px; color: var(--ink); cursor: pointer; }

@@ -118,6 +118,14 @@ Rechnen und Speichern macht das Google-Skript "AYFILMS Notion-Automationen" (Dat
 reicht nur weiter. Neue Teamleiter in `TEAM_LEITER` (Skript) und `NAMEN` (`js/teamplanung.js`) eintragen. Einen neuen Link
 macht `teamLinkErneuern` im Skript, der alte gilt dann nicht mehr. Testversionen speichern nichts.
 
+## 10. Änderungswünsche (aenderungen.html)
+
+Mit der Liefernachricht bekommt jedes Paar einen Link `aenderungen.html#...`, aufgebaut und geprüft wie beim Fragebogen
+(Abschnitt 6). Die Wünsche gehen über `api/aenderungen.js` an das Google-Skript (Datei `Aenderungen`). Dort entsteht je Film
+oder Galerie eine Aufgabe in der Notion-Liste "Aufgaben" (Typ "Änderung", Zuständig Ridvan). Zusätzlich geht eine
+E-Mail ans Büro. Die Seite gibt nie gespeicherte Wünsche aus. Der Entwurf liegt bis zum Absenden nur im Browser.
+Die Auswahl (Highlightfilm, Hochzeitsfilm ...) steht in `lib/aenderungen.js` und in `js/aenderungen.js`.
+
 ## Projektstruktur
 
 ```

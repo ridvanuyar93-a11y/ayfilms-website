@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eure Änderungswünsche — ayfilms</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/buchung.css">
+<link rel="stylesheet" href="css/ablauf.css">
+<link rel="stylesheet" href="css/aenderungen.css">
+</head>
+<body class="booking">
+<header class="booking-head"><a href="index.html">AYFILMS</a></header>
+
+<main class="booking-main">
+  <div id="wunschView" hidden>
+    <div class="booking-intro">
+      <p class="ablauf-paar" id="wunschPaar"></p>
+      <h1>Eure Änderungswünsche</h1>
+      <p>Schaut euch alles in Ruhe an und sammelt, was euch auffällt. Schickt uns dann am besten alles auf einmal.</p>
+    </div>
+
+    <form id="wunschForm" novalidate>
+      <div id="wunschListe"></div>
+      <section>
+        <button type="button" class="wunsch-mehr" id="wunschMehr">Weiteren Wunsch hinzufügen</button>
+        <p class="ablauf-hinweis">Euer Entwurf bleibt auf diesem Gerät, bis ihr ihn abschickt. Wir nutzen die Angaben nur für euren Auftrag. Mehr dazu in der <a href="datenschutz.html#aenderungen" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        <button type="submit" class="btn btn-gold form-submit" id="wunschSubmit">Änderungswünsche absenden</button>
+        <p class="booking-status" id="wunschStatus" role="alert"></p>
+      </section>
+    </form>
+  </div>
+
+  <div id="wunschThanks" class="booking-thanks" hidden>
+    <h1 tabindex="-1">Danke, eure Wünsche sind da</h1>
+    <p>Eure Änderungswünsche sind bei uns angekommen.</p>
+  </div>
+
+  <div id="wunschInvalid" class="booking-thanks">
+    <h1>Dieser Link ist nicht vollständig</h1>
+    <p>Öffnet bitte den ganzen Link aus unserer Nachricht. Klappt es nicht, schreibt uns an <a href="mailto:info@ayfilms.de">info@ayfilms.de</a>.</p>
+  </div>
+</main>
+
+<template id="wunschVorlage">
+  <section class="wunsch">
+    <div class="wunsch-kopf"><h2></h2><button type="button" class="wunsch-weg">Entfernen</button></div>
+    <fieldset class="field choice"><legend>Worum geht es?</legend><div class="choice-grid"></div></fieldset>
+    <div class="field"><label class="stelle-label"></label><input type="text" class="stelle" maxlength="100"></div>
+    <div class="field"><label class="text-label">Was sollen wir ändern?</label><textarea class="text" maxlength="1500"></textarea></div>
+    <p class="field-error" role="alert"></p>
+  </section>
+</template>
+
+<footer class="booking-foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script src="js/aenderungen.js"></script>
+</body>
+</html>
