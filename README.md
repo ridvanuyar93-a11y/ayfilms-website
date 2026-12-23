@@ -112,8 +112,8 @@ in der Übersicht unter dem Titelbild und im Paket selbst.
 
 Dieselbe Seite, zwei Links (`teamplanung.html#<Unterschrift>`). Gelb heißt frei, und Gelb tippt man an.
 
-- Link für die Gruppe: Can, Fevzi und Furkan wählen einmal ihren Namen und tippen an, an welchen Tagen sie können, auch wenn schon
-  alles vergeben ist. Sie sehen nur Datum, Zahl der Aufträge und wer eingeplant ist, keine Kundendaten.
+- Link für die Gruppe: Can, Fevzi und Furkan wählen einmal ihren Namen und tippen an, an welchen Tagen sie können. Das geht,
+  solange an dem Tag noch ein Auftrag frei ist, egal wie viele sich schon gemeldet haben. Sie sehen nur Datum, Zahl der Aufträge und wer eingeplant ist, keine Kundendaten.
 - Ridvans eigener Link: zeigt zusätzlich Paare und Orte (`chef`, `liste`). Ein Tipp auf einen Auftrag teilt ein, tauscht oder macht
   wieder frei. Das steht sofort in Notion ("Einsätze"), die Kalender-Einladung verschickt danach das Skript. Nie weitergeben.
 

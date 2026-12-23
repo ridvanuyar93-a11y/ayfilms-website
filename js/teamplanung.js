@@ -66,14 +66,14 @@
       var fest = t.geplant[k] === "eingeteilt";
       return mitKlein(neu("div", "team-feld " + k + (fest ? "" : " wartet"), NAMEN[k]), fest ? "" : "angefragt");
     });
-    if (meins === "eingeteilt") {
-      if (frei) felder.push(neu("div", "team-feld auch", frei + " frei"));
-    } else {
+    if (!frei) return felder; // Alles vergeben: nur noch zeigen, wer eingeteilt ist
+    if (meins === "eingeteilt") felder.push(neu("div", "team-feld auch", frei + " frei"));
+    else {
       var kann = meins === "ja";
-      var b = knopf("team-feld " + (kann ? "dabei " + ich : frei ? "gelb" : "auch"), kann ? "Ich kann ✓" : frei ? frei + " frei" : "Ich kann auch", function () { antworten(t.tag); });
+      var b = knopf("team-feld " + (kann ? "dabei " + ich : "gelb"), kann ? "Ich kann ✓" : frei + " frei", function () { antworten(t.tag); });
       b.id = "kann-" + t.tag;
       b.setAttribute("aria-pressed", String(kann));
-      felder.push(mitKlein(b, !frei ? "" : kann ? frei + " frei" : "Ich kann"));
+      felder.push(mitKlein(b, kann ? frei + " frei" : "Ich kann"));
     }
     var andere = koennen(t).filter(function (k) { return k !== ich; });
     if (andere.length) felder.push(neu("p", "team-andere", andere.map(function (k) { return NAMEN[k]; }).join(" und ") + (andere.length > 1 ? " können" : " kann") + (meins === "ja" ? " auch" : "")));
