@@ -6,7 +6,8 @@
     "api/aenderungen.js": { "maxDuration": 60 },
     "api/feedback.js": { "maxDuration": 60 },
     "api/antworten.js": { "maxDuration": 60 },
-    "api/teamplanung.js": { "maxDuration": 60 }
+    "api/teamplanung.js": { "maxDuration": 60 },
+    "api/aufgaben.js": { "maxDuration": 60 }
   },
   "rewrites": [
     { "source": "/pakete", "destination": "/pakete.html" },

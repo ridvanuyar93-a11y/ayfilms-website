@@ -1,0 +1,32 @@
+/* Aufgabenseite (aufgaben.html), ergänzt css/buchung.css */
+.aufgaben [hidden] { display: none; }
+.aufgaben .booking-main { max-width: 600px; padding-top: 36px; font-weight: 400; }
+.aufgaben h1 { margin-bottom: 20px; font-size: 38px; }
+.aufgaben h2 { margin-bottom: 14px; font-size: 28px; }
+.auf-meldung { margin-bottom: 16px; padding: 12px 14px; background: var(--bg-elevated-2); font-size: 16px; }
+.auf-meldung:empty { display: none; }
+.auf-meldung.fehler { background: #fbe3df; color: #7c1f15; }
+.aufgaben section { padding: 26px 0 14px; }
+.auf-leer { color: #57534a; }
+.auf-karte { margin-bottom: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-elevated); }
+.auf-karte h3 { font: 500 19px/1.35 var(--sans); overflow-wrap: anywhere; }
+.auf-stand { display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 3px; background: var(--bg-elevated-2); font-size: 14px; font-weight: 500; color: #57534a; }
+.auf-stand[data-status="Korrektur"] { background: #fbe3df; color: #7c1f15; }
+.auf-stand[data-status="Beim Bearbeiter"] { background: #e4ebf4; color: #274a75; }
+.auf-stand[data-status="Review Ridvan"] { background: #e0eee6; color: #1f6b45; }
+.auf-daten { margin-top: 4px; font-size: 16px; color: #57534a; }
+.auf-daten .spaet { font-weight: 500; color: var(--error); }
+.auf-notiz { margin-top: 10px; padding-left: 12px; border-left: 3px solid #d8d2c5; white-space: pre-line; overflow-wrap: anywhere; }
+.auf-wuensche { margin: 10px 0 0; padding-left: 20px; list-style: disc; overflow-wrap: anywhere; }
+.auf-wuensche li { margin-bottom: 4px; }
+.auf-wuensche .erledigt { text-decoration: line-through; color: var(--label); }
+.auf-karte a { display: inline-block; margin-top: 10px; color: #7d5f2a; text-decoration: underline; }
+.auf-knoepfe { display: flex; gap: 8px; margin-top: 14px; }
+.auf-knoepfe button { flex: 1; min-height: 48px; padding: 6px 12px; border: 1px solid var(--ink); border-radius: 4px; background: transparent; color: var(--ink); font: 500 16px/1.3 var(--sans); cursor: pointer; }
+.auf-knoepfe button[data-wahl="fertig"] { background: var(--ink); color: #fff; }
+.auf-knoepfe button:disabled { opacity: 0.55; cursor: wait; }
+.auf-zeile { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.auf-zeile:last-child { border-bottom: 1px solid var(--line); }
+.auf-zeile span { min-width: 0; overflow-wrap: anywhere; }
+.auf-zeile small { display: block; font-size: 15px; color: var(--label); }
+.auf-zeile > :last-child { flex-shrink: 0; text-align: right; font-size: 15px; color: #57534a; }

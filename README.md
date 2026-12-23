@@ -155,6 +155,16 @@ Ja oder Nein und ein Datum. Klappt das nicht, verschickt das Skript nichts.
 Nötig ist `INFO_MAIL_PASSWORD` (siehe 7.). Der Schlüssel liegt nur in den Skripteigenschaften (`NACHFASSEN_SCHLUESSEL`),
 im Code steht seine Prüfsumme. Abschalten: `nachfassenAnhalten` im Google-Skript.
 
+## 13. Eigene Aufgabenseite (aufgaben.html)
+
+Fevzi, Mirac und Alanur haben je einen eigenen Link: `aufgaben.html#<Unterschrift>`. Jeder sieht nur seine offenen Aufgaben
+(Notion-Liste "Aufgaben", Feld "Zuständig") und seine kommenden Einsätze, nie Rechnungen, Preise, Kontaktdaten oder die
+Aufgaben der anderen. "Bin dran" setzt den Status auf "Beim Bearbeiter", "Fertig" auf "Review Ridvan" und schickt Ridvan eine Mail.
+
+Prüfen, Auswählen und Speichern macht das Google-Skript "AYFILMS Notion-Automationen" (Datei `Aufgabenseite`),
+`api/aufgaben.js` reicht nur weiter. Das Skript meldet neue Aufgaben auch per Mail. Neue Leute in `AUFGABEN_LEUTE` eintragen.
+`aufgabenLinks` zeigt die Links, `aufgabenLinkNeu...` macht einen neuen, der alte gilt dann nicht mehr. Testversionen speichern nichts.
+
 ## Projektstruktur
 
 ```
