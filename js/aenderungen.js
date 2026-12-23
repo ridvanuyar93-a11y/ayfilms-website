@@ -14,23 +14,29 @@
     "Etwas anderes": ["Was meint ihr?", "Zum Beispiel Teaser oder Album"]
   };
   var token = "";
+  var frist = ""; // letzter Tag, z. B. "2027-01-20", leer bei den ersten Links
   var wuensche = [];
 
-  // Namen und Datum stehen im Link. Ob der Link echt ist, prüft erst der Server beim Absenden.
+  function deutsch(tag) { return tag.split("-").reverse().join("."); }
+  function vorbei() { return !!frist && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()) > frist; }
+
+  // Namen, Datum und Frist stehen im Link. Ob der Link echt ist, prüft erst der Server beim Absenden.
   function readLink() {
     token = location.hash.slice(1);
+    frist = "";
     try {
       var bytes = Uint8Array.from(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), function (c) { return c.charCodeAt(0); });
-      var parts = /^(.+)\|(\d{4})-(\d{2})-(\d{2})$/.exec(new TextDecoder().decode(bytes));
+      var parts = /^(.+?)\|(\d{4}-\d{2}-\d{2})(?:\|(\d{4}-\d{2}-\d{2}))?$/.exec(new TextDecoder().decode(bytes));
       if (!parts || token.split(".").length !== 3) return "";
-      return parts[1] + ", " + parts[4] + "." + parts[3] + "." + parts[2];
+      frist = parts[3] || "";
+      return parts[1] + ", " + deutsch(parts[2]);
     } catch (e) {
       return "";
     }
   }
 
   function show(id) {
-    ["wunschView", "wunschThanks", "wunschInvalid"].forEach(function (v) { el(v).hidden = v !== id; });
+    ["wunschView", "wunschThanks", "wunschVorbei", "wunschInvalid"].forEach(function (v) { el(v).hidden = v !== id; });
     window.scrollTo(0, 0);
   }
 
@@ -92,7 +98,9 @@
     el("wunschPaar").textContent = couple;
     statusEl.textContent = "";
     if (couple) { load(); draw(); }
-    show(couple ? "wunschView" : "wunschInvalid");
+    el("wunschFrist").textContent = frist ? ", spätestens bis zum " + deutsch(frist) : "";
+    el("wunschVorbeiTag").textContent = frist ? deutsch(frist) : "";
+    show(!couple ? "wunschInvalid" : vorbei() ? "wunschVorbei" : "wunschView");
   }
 
   function setBusy(busy) {

@@ -1,6 +1,5 @@
 const { germanDate } = require("../lib/booking");
-const { linkLesen } = require("../lib/ablauf");
-const { WERKE, wuenscheLesen } = require("../lib/aenderungen");
+const { linkLesen, abgelaufen, WERKE, wuenscheLesen } = require("../lib/aenderungen");
 const { UNGUELTIG, escapeHtml, toNotion, mailAnsBuero } = require("../lib/buero");
 
 const NOTION_NOTE = {
@@ -42,6 +41,8 @@ module.exports = async function handler(req, res) {
 
   const paar = linkLesen(body.token);
   if (!paar) return res.status(403).json({ error: UNGUELTIG });
+
+  if (abgelaufen(paar.frist)) return res.status(410).json({ error: "Die Zeit für Änderungswünsche ist abgelaufen. Schreibt uns bitte an info@ayfilms.de." });
 
   const wuensche = wuenscheLesen(body.wuensche);
   if (!wuensche.length) return res.status(400).json({ error: "Bitte beschreibt mindestens einen Wunsch." });

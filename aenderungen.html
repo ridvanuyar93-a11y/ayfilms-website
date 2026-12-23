@@ -19,7 +19,7 @@
     <div class="booking-intro">
       <p class="ablauf-paar" id="wunschPaar"></p>
       <h1>Eure Änderungswünsche</h1>
-      <p>Schaut euch alles in Ruhe an und sammelt, was euch auffällt. Schickt uns dann am besten alles auf einmal.</p>
+      <p>Schaut euch alles in Ruhe an und sammelt, was euch auffällt. Schickt uns dann am besten alles auf einmal<span id="wunschFrist"></span>.</p>
     </div>
 
     <form id="wunschForm" novalidate>
@@ -36,6 +36,11 @@
   <div id="wunschThanks" class="booking-thanks" hidden>
     <h1 tabindex="-1">Danke, eure Wünsche sind da</h1>
     <p>Eure Änderungswünsche sind bei uns angekommen.</p>
+  </div>
+
+  <div id="wunschVorbei" class="booking-thanks" hidden>
+    <h1>Die Zeit für Änderungswünsche ist vorbei</h1>
+    <p>Ihr konntet uns eure Wünsche bis zum <span id="wunschVorbeiTag"></span> schicken. Liegt euch noch etwas auf dem Herzen, schreibt uns bitte direkt an <a href="mailto:info@ayfilms.de">info@ayfilms.de</a>.</p>
   </div>
 
   <div id="wunschInvalid" class="booking-thanks">

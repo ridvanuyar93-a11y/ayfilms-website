@@ -3,11 +3,26 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const nodemailer = require("nodemailer");
-const { WERKE, HOECHSTENS, wuenscheLesen } = require("../lib/aenderungen");
+const { linkLesen, abgelaufen, WERKE, HOECHSTENS, wuenscheLesen } = require("../lib/aenderungen");
 
 // Erfundene Daten
 const LINK = `${"0123456789abcdef".repeat(2)}.${Buffer.from("Mira & Çağla|2020-06-12").toString("base64url")}.${"x".repeat(43)}`;
+const mitFrist = (frist) => LINK.replace(/\.[^.]+\./, `.${Buffer.from(`Mira & Çağla|2020-06-12|${frist}`).toString("base64url")}.`);
 const WUENSCHE = [{ werk: "Highlightfilm", stelle: "03:25", text: "Oma <b>Ayşe</b>\nlänger" }, { werk: "Fotogalerie", stelle: "", text: "Heller" }];
+
+test("Link mit und ohne Frist, der letzte Tag zählt noch", () => {
+  assert.equal(linkLesen(LINK).frist, "");
+  assert.deepEqual(linkLesen(mitFrist("2098-01-20")), { id: "0123456789abcdef".repeat(2), namen: "Mira & Çağla", datum: "2020-06-12", frist: "2098-01-20" });
+  for (const kaputt of ["", null, "a.b.c", mitFrist("2098-02-30"), mitFrist("x"), LINK + "x"]) assert.equal(linkLesen(kaputt), null);
+  assert.deepEqual(["", "2027-01-20", "2027-01-19"].map((f) => abgelaufen(f, "2027-01-20")), [false, false, true]);
+});
+
+test("Frist: vorher ja, danach nichts verschickt", async () => {
+  assert.equal((await submit({ token: mitFrist("2098-01-20") })).status, 200);
+  const r = await submit({ token: mitFrist("2021-01-20") });
+  assert.equal(r.status, 410);
+  assert.equal(r.mails.length + r.calls.length, 0);
+});
 
 test("Wünsche: nur vollständige, nur Bekanntes, ohne HTML", () => {
   assert.deepEqual(wuenscheLesen([...WUENSCHE, { werk: "Quatsch", text: "x" }, { werk: "Fotogalerie", text: " " }, null]), [
