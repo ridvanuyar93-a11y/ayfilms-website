@@ -89,6 +89,16 @@ Bei Vercel ist dafür nichts Neues einzutragen. Das Kennwort für die Links lieg
 Testversionen schreiben nichts in Notion und setzen [TEST] in den Betreff, verschicken aber echte E-Mails ans Büro.
 Einen Testlink mit einem erfundenen Paar schickt die Funktion `nachrichtenBeispiel` im Google-Skript.
 
+## 7. Abgleich gesendeter Mails (api/antworten.js)
+
+Liest im Postfach info@ayfilms.de (netcup) nur die Ordner für Gesendetes, schreibgeschützt, und lädt nur Mails an
+die übergebenen Adressen von Paaren. Der Fund geht als E-Mail ausschließlich an `GMAIL_USER`, die Schnittstelle
+selbst gibt nie Inhalte zurück. Aufgerufen wird sie alle paar Tage von Claude, um Absagen in Notion einzutragen.
+
+Bei Vercel nötig: `INFO_MAIL_PASSWORD` = Passwort des Postfachs info@ayfilms.de (nur Production). Zum Abschalten
+die Variable löschen und neu bereitstellen. Der Schlüssel zum Aufrufen steht nicht im Code, dort liegt nur seine
+Prüfsumme (`SCHLUESSEL_HASH`).
+
 ## Projektstruktur
 
 ```
