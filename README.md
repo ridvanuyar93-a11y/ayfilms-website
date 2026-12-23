@@ -100,13 +100,6 @@ Bei Vercel nötig: `INFO_MAIL_PASSWORD` = Passwort des Postfachs info@ayfilms.de
 die Variable löschen und neu bereitstellen. Der Schlüssel zum Aufrufen steht nicht im Code, dort liegt nur seine
 Prüfsumme (`SCHLUESSEL_HASH`).
 
-## 8. Paketseiten
-
-`/pakete`, `/pakete-schweiz` und `/pakete-standesamt` ersetzen die Paketlisten aus Google Drive. Die kurzen Adressen
-stehen in `vercel.json`. Die Seiten sind absichtlich nicht im Menü, für Suchmaschinen gesperrt (noindex) und nicht
-untereinander verlinkt, weil in der Schweiz andere Preise gelten. Preise stehen je Paket zweimal auf der Seite:
-in der Übersicht unter dem Titelbild und im Paket selbst.
-
 ## Projektstruktur
 
 ```
