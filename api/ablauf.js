@@ -1,16 +1,19 @@
 const nodemailer = require("nodemailer");
 const { germanDate } = require("../lib/booking");
-const { tokenLesen, lesen, vorbei } = require("../lib/ablauf");
+const { linkLesen, lesen, vorbei } = require("../lib/ablauf");
 
 const OFFICE = "info@ayfilms.de";
+// Web-App des Google-Skripts "AYFILMS Notion-Automationen", Datei Nachrichten. Nicht geheim: Sie nimmt nur Links mit gültiger Unterschrift an.
+const SKRIPT = "https://script.google.com/macros/s/AKfycbwdyGxEZVcq55Na2ZWPXWip8zyQhb16O3UmILvaBpVfRFxsPxVDmS7NeDs2vx4zftSj/exec";
 const NOTION_TIMEOUT_MS = 25000;
+
+const UNGUELTIG = "Dieser Link ist nicht gültig. Schreibt uns bitte an info@ayfilms.de.";
 
 const NOTION_NOTE = {
   saved: "Die Angaben stehen auch in Notion, unten auf der Seite des Projekts.",
   tested: "Test: Die Verbindung zu Notion funktioniert. Es wurde nichts eingetragen.",
-  off: "Test: Notion ist noch nicht verbunden. Es wurde nichts eingetragen.",
   failed: "ACHTUNG: Die Angaben stehen NICHT in Notion. Bitte übertrage sie von Hand.",
-  unknown: "ACHTUNG: Notion hat nicht klar geantwortet. Bitte prüfe, ob die Angaben im Projekt stehen."
+  unknown: "ACHTUNG: Das Google-Skript hat nicht klar geantwortet. Bitte prüfe, ob die Angaben im Projekt in Notion stehen und ob sie wirklich von diesem Paar kommen."
 };
 
 function escapeHtml(str) {
@@ -18,16 +21,10 @@ function escapeHtml(str) {
 }
 
 // Gibt die Antworten an das Google-Skript weiter, das sie in Notion einträgt.
-// Das Kennwort wird nicht mitgeschickt: Das Skript prüft selbst die Unterschrift im Link.
+// Das Skript prüft auch die Unterschrift im Link. Ergebnis: "saved", "tested", "invalid" (fremder Link), "failed" oder "unknown"
 async function toNotion(token, bereiche, test) {
-  const url = process.env.ABLAUF_URL;
-  if (!url) {
-    if (test) return "off";
-    console.error("Ablauf: ABLAUF_URL fehlt");
-    return "failed";
-  }
   try {
-    const res = await fetch(url, {
+    const res = await fetch(SKRIPT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ art: "ablauf", token, test, bereiche }),
@@ -35,6 +32,7 @@ async function toNotion(token, bereiche, test) {
     });
     const answer = JSON.parse(await res.text());
     if (answer.ok) return answer.tested ? "tested" : "saved";
+    if (answer.error === "Link ungültig") return "invalid";
     console.error("Ablauf: Google-Skript meldet Fehler:", answer.error);
     return "failed";
   } catch (err) {
@@ -69,20 +67,18 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "Ungültige Anfrage." });
   }
 
-  // Alles außer der Live-Seite ist Test: nichts in Notion, Betreff mit [TEST].
-  // Der Testlink aus der README funktioniert nur dort, solange kein eigenes Kennwort gesetzt ist.
+  // Alles außer der Live-Seite ist Test: nichts in Notion, Betreff mit [TEST]
   const test = process.env.VERCEL_ENV !== "production";
-  const geheim = String(process.env.ABLAUF_SECRET || (test ? "test" : "")).trim();
-  if (!geheim) console.error("Ablauf: ABLAUF_SECRET fehlt");
 
-  const paar = tokenLesen(body.token, geheim);
-  if (!paar) return res.status(403).json({ error: "Dieser Link ist nicht gültig. Schreibt uns bitte an info@ayfilms.de." });
+  const paar = linkLesen(body.token);
+  if (!paar) return res.status(403).json({ error: UNGUELTIG });
   if (vorbei(paar.datum)) return res.status(410).json({ error: "Dieser Fragebogen ist abgeschlossen. Schreibt uns bitte an info@ayfilms.de." });
 
   const bereiche = lesen(body.antworten);
   if (!bereiche.length) return res.status(400).json({ error: "Bitte füllt mindestens ein Feld aus." });
 
   const notion = await toNotion(body.token, bereiche, test);
+  if (notion === "invalid") return res.status(403).json({ error: UNGUELTIG });
 
   const sender = String(process.env.GMAIL_USER || "").trim();
   let mailSent = true;

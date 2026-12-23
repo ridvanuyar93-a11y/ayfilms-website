@@ -80,13 +80,11 @@ Unterschrift nimmt die Seite nichts an. Sie gibt nie gespeicherte Antworten aus.
 "AYFILMS Notion-Automationen" (Datei `Nachrichten`), dort landen auch die Antworten und werden ins Projekt in
 Notion geschrieben. Zusätzlich geht eine E-Mail an info@ayfilms.de und an `GMAIL_USER`.
 
-Vercel braucht dafür:
-- `ABLAUF_URL` = Web-App-Adresse des Google-Skripts (endet auf `/exec`)
-- `ABLAUF_SECRET` = Wert der Skripteigenschaft `ABLAUF_SECRET`
+Bei Vercel ist dafür nichts Neues einzutragen. Das Kennwort für die Links liegt nur in den Skripteigenschaften
+(`ABLAUF_SECRET`), das Skript prüft damit jeden Link. Ändert sich die Adresse der Web-App, muss sie in `api/ablauf.js` angepasst werden.
 
 Testversionen schreiben nichts in Notion und setzen [TEST] in den Betreff, verschicken aber echte E-Mails ans Büro.
-Ohne `ABLAUF_SECRET` gilt in Testversionen dieser Link mit einem erfundenen Paar:
-`ablauf.html#00000000000000000000000000000000.TWlyYSAmIEthYW58MjAyNy0wNi0xMg.dJ6Y8nWcq1kf2IpTiiVS8b3ickOhNnmKFp4QVXLYI8I`
+Einen Testlink mit einem erfundenen Paar schickt die Funktion `nachrichtenBeispiel` im Google-Skript.
 
 ## Projektstruktur
 
