@@ -280,6 +280,23 @@ p { margin: 0; }
   object-fit: cover;
 }
 
+/* Standbild liegt unter dem Video; das Video wird erst sichtbar, wenn es
+   wirklich läuft (iOS Safari zeigt sonst beim Laden eine schwarze Fläche). */
+.hero-media img,
+.hero-media video {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media video {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.hero-media video.is-playing {
+  opacity: 1;
+}
+
 .hero-media::after {
   content: "";
   position: absolute;

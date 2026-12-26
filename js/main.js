@@ -75,7 +75,20 @@
   var heroVideo = document.getElementById("heroVideo");
   if (heroVideo) {
     var tryPlay = function () { heroVideo.play().catch(function () {}); };
+    var showVideo = function () {
+      if (heroVideo.currentTime > 0) {
+        heroVideo.classList.add("is-playing");
+        heroVideo.removeEventListener("timeupdate", showVideo);
+      }
+    };
+    heroVideo.addEventListener("timeupdate", showVideo);
+    showVideo();
     tryPlay();
+    // Hängt das Laden, einmal neu anstoßen (statt dass man die Seite neu laden muss)
+    setTimeout(function () {
+      if (heroVideo.readyState < 2) { heroVideo.load(); tryPlay(); }
+    }, 6000);
+    window.addEventListener("pageshow", tryPlay);
     document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
     document.addEventListener("click", tryPlay, { once: true });
   }
