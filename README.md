@@ -45,8 +45,8 @@ funktioniert trotzdem ganz normal.
 
 - **Foto "Über uns"**: Es sollte durch ein Foto von Ridvan mit seiner Frau ersetzt
   werden — das Foto ist aber noch nicht angekommen. Aktuell ist weiterhin
-  `img/ridvan.jpg` (Einzelporträt) eingebunden. Sobald das Pärchenfoto vorliegt,
-  einfach als `img/ridvan.jpg` ersetzen (gleicher Dateiname, Seitenverhältnis
+  `img/ridvan-2.jpg` (Einzelporträt) eingebunden. Sobald das Pärchenfoto vorliegt,
+  einfach als `img/ridvan-2.jpg` ersetzen (neuer Dateiname wegen Bild-Cache, Seitenverhältnis
   ca. 4:5 ideal).
 - **Umsatzsteuer-ID**: Falls vorhanden, in `impressum.html` unter „Umsatzsteuer-ID"
   ergänzen (aktuell offen gelassen).
