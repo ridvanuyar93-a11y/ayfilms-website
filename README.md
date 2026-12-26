@@ -62,7 +62,7 @@ per Klick auf den Play-Button ab, mit einer schlichten "Film"-Überschrift darü
 
 Ablauf beim Absenden: Termin in den Google Kalender (über das Skript
 `google/buchung-kalender.gs`), E-Mail an info@ayfilms.de und an `GMAIL_USER`, Bestätigung an das Paar.
-Zapier übernimmt den neuen Termin danach wie bisher nach Notion. Die Feldnamen in
+Das Google-Skript „AYFILMS Notion-Automationen“ übernimmt den neuen Termin danach nach Notion. Die Feldnamen in
 `lib/booking.js` deshalb nicht umbenennen.
 
 Verschickt wird über Gmail, Antworten gehen an info@ayfilms.de. Nicht auf das netcup-Postfach
